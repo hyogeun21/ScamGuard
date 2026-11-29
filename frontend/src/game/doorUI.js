@@ -1,3 +1,4 @@
+import { investigationSummary, downloadActionLog } from "./actionLog";
 import {
   createEvaluationClient,
   createSubmission,
@@ -160,22 +161,21 @@ function renderForm(s) {
   );
 }
 function renderConfirm(s) {
-  s.title.textContent = "최종 제출하시겠습니까?";
-  s.content.append(modeNotice(s));
-  s.content.append(
-    s.bubble(
-      `선택한 판단: ${s.pendingSubmission.verdict === "scam" ? "사기" : "정상"}\n\n판단근거:\n${s.pendingSubmission.reason}\n\n했다로 체크한 행동: ${s.pendingSubmission.responseActions.filter((a) => a.done).length}개`,
-    ),
-  );
-  s.content.append(
-    s.caption(
-      "확인을 누르면 이 답안을 평가합니다. 취소해도 입력 내용은 유지됩니다.",
-    ),
-  );
-  s.footer.append(
-    doorAction(s, "뒤로가기", () => backToForm(s)),
-    doorAction(s, "확인", () => startEvaluation(s)),
-  );
+  s.root.replaceChildren();
+  s.root.classList.add("sg-final-confirm");
+  s.root.style.backgroundImage = 'url("/assets/submit-confirm-panel.png")';
+  const title = document.createElement("h2"); title.id = "sg-dialog-title"; title.className = "sg-smart-sr"; title.textContent = "최종 판단을 받을까요?"; s.root.append(title);
+  const summary = investigationSummary(s.run), row = document.createElement("div"); row.className = "sg-final-checks";
+  for (const [key, label] of [["messages", "메시지 확인"], ["calls", "전화 확인"], ["computer", "컴퓨터 확인"]]) {
+    const cell = document.createElement("div"); cell.className = "sg-final-check";
+    const name = document.createElement("span"); name.textContent = label;
+    const value = document.createElement("strong"); value.textContent = summary[key].checked ? "O" : "X"; value.className = summary[key].checked ? "is-checked" : "is-unchecked";
+    value.setAttribute("aria-label", summary[key].checked ? "확인함" : "확인하지 않음"); cell.append(name, value); row.append(cell);
+  }
+  s.root.append(row);
+  const actions = document.createElement("div"); actions.className = "sg-final-actions";
+  actions.append(doorAction(s, "아니요, 더 조사하기", () => s.close()), doorAction(s, "예, 최종 판단 받기", () => startEvaluation(s)));
+  s.root.append(actions); s.dom.updateSize();
 }
 async function startEvaluation(s) {
   if (s.evaluationBusy || s.closing) return;
@@ -263,6 +263,7 @@ function renderWaiting(s) {
 }
 function renderResult(s) {
   const result = s.run.evaluation;
+  s.content.append(doorAction(s, "행동 로그 JSON 저장", () => downloadActionLog(s.run)));
   s.title.textContent = result.isDemo ? "테스트 평가 결과" : "AI 평가 결과";
   s.content.append(
     modeNotice(s),

@@ -1,3 +1,4 @@
+import { logAction } from "./actionLog";
 import layout from "./computer-layout.json" with { type: "json" };
 import { resolveComputerPage, followComputerAction, computerBack } from "./computerContent";
 import { rememberOnce } from "./state";
@@ -42,6 +43,7 @@ export function renderComputerPanel(s) {
   const options = element("div", "sg-com-list-options");
   const navigate = (id, category = s.computerCategoryId) => {
     resolveComputerPage(graph, id);
+    if (id !== graph.root) { const viewed = resolveComputerPage(graph, id); logAction(s.run, "computer_page", { pageId: id, title: viewed.title, body: viewed.body }); }
     s.computerPageId = id;
     s.computerCategoryId = id === graph.root ? null : category;
     s.render();

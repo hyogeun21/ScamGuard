@@ -1,3 +1,4 @@
+import { logAction } from "./actionLog.js";
 export function smartphoneData(run) {
   run.smartphoneData ??= { messages: {}, call: { asked: [], turns: [], lastPath: [] } };
   return run.smartphoneData;
@@ -12,6 +13,7 @@ export function askMessageQuestion(run, message, questionId) {
   const thread = messageThread(run, message.id);
   if (thread.asked.includes(questionId)) return false;
   thread.asked.push(questionId);
+  logAction(run, "message_question", { messageId: message.id, questionId, question: question.title, answer: question.answer });
   thread.turns.push({ role: "outgoing", text: question.title }, { role: "incoming", text: question.answer });
   return true;
 }
@@ -33,6 +35,7 @@ export function askCallQuestion(run, scenario, path) {
   call.lastPath = [...path];
   if (call.asked.includes(id)) return false;
   call.asked.push(id);
+  logAction(run, "call_question", { questionPath: [...path], question: question.title, answer: question.answer, number: scenario.contact?.number });
   call.turns.push({ role: "outgoing", text: question.title }, { role: "incoming", text: question.answer });
   return true;
 }

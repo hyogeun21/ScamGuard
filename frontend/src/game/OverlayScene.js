@@ -113,7 +113,7 @@ export class OverlayScene extends Phaser.Scene {
         }
       }
     };
-    this.pointerFocus = () => this.root.classList.remove("sg-keyboard-navigation");
+    this.pointerFocus = () => this.root.classList.remove("sg-keyboard-navigation", "sg-final-confirm");
     this.root.addEventListener("pointerdown", this.pointerFocus, true);
     document.addEventListener("keydown", this.keydown, true);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
@@ -202,7 +202,7 @@ export class OverlayScene extends Phaser.Scene {
     if (this.run) rememberOnce(this.run.requestedQuestions, id);
   }
   render() {
-    this.root.classList.remove("sg-keyboard-navigation");
+    this.root.classList.remove("sg-keyboard-navigation", "sg-final-confirm");
     this.selectionMemo?.reset();
     cancelAnimationFrame(this.focusFrame);
     this.saveMemo();

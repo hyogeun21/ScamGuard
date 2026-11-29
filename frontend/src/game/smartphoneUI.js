@@ -1,3 +1,4 @@
+import { readMessage } from "./actionLog";
 import layout from "./smartphone-layout.json" with { type: "json" };
 import { smartphoneData, messageThread, askMessageQuestion, callChoices, askCallQuestion } from "./smartphoneState";
 import { rememberOnce } from "./state";
@@ -35,8 +36,10 @@ export function renderSmartphonePanel(s) {
   } else if (mode === "messages") {
     const list = el("div", "sg-smart-list"); list.setAttribute("aria-label", "수신 메시지 목록");
     for (const message of s.scenario.messages) {
-      const item = button(s, "", () => { s.phoneDetail = { kind: "message", id: message.id }; s.render(); }, "sg-smart-message-item");
-      item.append(el("span", "sg-smart-message-label", message.title)); item.setAttribute("aria-label", message.title);
+      const item = button(s, "", () => { readMessage(s.run, message); s.phoneDetail = { kind: "message", id: message.id }; s.render(); }, "sg-smart-message-item");
+      item.append(el("span", "sg-smart-message-label", message.title));
+      const read = (s.run.readMessages ?? []).includes(message.id);
+      const status = el("span", "sg-message-read-status", read ? "✓" : "●"); status.setAttribute("aria-label", read ? "읽음" : "안 읽음"); status.title = read ? "읽음" : "안 읽음"; item.append(status); item.setAttribute("aria-label", message.title);
       item.setAttribute("aria-pressed", String(s.phoneDetail?.kind === "message" && s.phoneDetail.id === message.id)); list.append(item);
     }
     phone.append(list);

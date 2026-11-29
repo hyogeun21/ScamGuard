@@ -1,3 +1,4 @@
+import { actionSnapshot } from "./actionLog.js";
 // API 키를 이 프런트엔드에 넣지 마세요. 실제 AI 호출은 별도 백엔드에서 처리합니다.
 export const PREVENTION_TIPS = [
   "급하게 결정하라는 요청을 받으면 잠시 멈추고 조사한 내용을 다시 비교해보세요.",
@@ -47,6 +48,7 @@ export function createSubmission(run) {
     })),
     investigation: {
       memo: run.memo,
+      behavior: actionSnapshot(run),
       objects: [...run.investigatedObjects],
       questions: [...run.requestedQuestions],
       computerPages: [...run.computerPages],

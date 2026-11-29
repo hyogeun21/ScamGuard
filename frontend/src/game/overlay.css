@@ -524,3 +524,17 @@
 .sg-smart-call-number { position:absolute;left:4%;right:4%;top:15.1%;height:15.3%;padding:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;line-height:1.5;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap; }
 .sg-smart-call-thread { left:4%;right:4%;top:34%;bottom:30px; }
 .sg-smartphone-window .sg-selection-add,.sg-smartphone-window .sg-selection-status { bottom:20px;right:34px; }
+
+/* 행동 로그 / 최종 제출 확인 */
+.sg-smart-message-item { position: relative; }
+.sg-smart-message-item .sg-smart-message-label { padding-right: 34px; }
+.sg-message-read-status { position:absolute; right:14px; top:50%; transform:translateY(-50%); color:#38d9f5; font-size:22px; }
+.sg-door-window.sg-final-confirm { display:block !important; width:960px !important; height:696px !important; padding:0 !important; background-size:100% 100%; }
+.sg-final-checks { position:absolute; top:348px; left:210px; width:540px; height:78px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; background:#0c143b; padding:5px; box-sizing:border-box; }
+.sg-final-check { border:1px solid #477be9; border-radius:24px; background:#182461; padding:12px; display:flex; align-items:center; justify-content:space-between; color:white; font-size:17px; }
+.sg-final-check strong { font-size:26px; padding-left:8px; }
+.sg-final-check .is-checked { color:#38d9f5; }
+.sg-final-check .is-unchecked { color:#ffb6c4; }
+.sg-final-actions { position:absolute; left:49px; right:49px; top:575px; height:84px; display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.sg-final-actions .sg-door-action { width:100%; height:100%; margin:0; font-size:23px; background:#182461; }
+.sg-final-actions .sg-door-action:last-child { background:#1f70ed; }
