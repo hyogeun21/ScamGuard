@@ -6,22 +6,22 @@
   "origin": "top-left; x,y are screen coordinates",
   "assets": {
     "help-panel.png": {
-      "x": 360,
-      "y": 120,
-      "width": 1200,
-      "height": 840,
+      "x": 390,
+      "y": 160.5,
+      "width": 1140,
+      "height": 759,
       "depth": 200,
       "textIncluded": true
     },
     "help-close.png": {
-      "x": 1496,
-      "y": 152,
+      "x": 1466,
+      "y": 194.5,
       "width": 32,
       "height": 32,
       "depth": 201,
       "hitArea": {
-        "x": 1480,
-        "y": 136,
+        "x": 1450,
+        "y": 178.5,
         "width": 64,
         "height": 64
       },
