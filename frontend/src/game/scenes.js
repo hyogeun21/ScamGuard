@@ -331,6 +331,7 @@ export class RoomScene extends Phaser.Scene {
       rememberOnce(this.run.investigatedObjects, this.nearest.id);
       this.updateQuestGuide();
       if (fresh && ["smartphone", "computer"].includes(this.nearest.id)) {
+        getGameAudio(this.game).playEffect("clue");
         this.notice.setVisible(true);
         this.noticeText.setVisible(true);
         this.noticeTimer?.remove();

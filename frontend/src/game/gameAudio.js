@@ -1,5 +1,6 @@
 export const AUDIO_SETTINGS = {
   bgm: { file: "bgm-calm-loop.wav", volume: 0.28, loop: true },
+  clue: { file: "clue-discovered.wav", volume: 0.50 },
   computer: { file: "computer-click.wav", volume: 0.60 },
   smartphone: { file: "smartphone-tap.wav", volume: 0.65 },
   interaction: { file: "interaction-press.wav", volume: 0.60 },
