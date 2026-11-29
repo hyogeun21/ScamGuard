@@ -1,0 +1,9 @@
+.venv/
+.env
+.env.*
+!.env.example
+output/
+__pycache__/
+.pytest_cache/
+*.pyc
+session-ids*.txt

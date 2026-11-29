@@ -192,9 +192,10 @@ class InvestigationHttpTests {
         assertEquals("AVAILABLE", withdrawal.at("/interaction/resultStatus").asText());
     }
 
-    @Test
-    void memoRoundTripReplayAndValidation() throws Exception {
-        String session = start(seed("job/1_normal_easy"));
+    @ParameterizedTest
+    @ValueSource(strings = {"job/1_normal_easy", "side/1_normal_easy"})
+    void memoRoundTripReplayAndValidation(String file) throws Exception {
+        String session = start(seed(file));
         String url = path(session, "memo");
         assertEquals(json.valueToTree(Map.of("sessionId",session,"memoText","")), request("GET", url, null, 200));
         UUID firstId = UUID.randomUUID();
@@ -202,6 +203,13 @@ class InvestigationHttpTests {
         JsonNode saved = request("PUT", url, first, 200);
         assertEquals(json.valueToTree(Map.of("sessionId",session,"memoText","조사 메모","eventId",firstId.toString(),
                 "sequenceNo",1,"saved",true)), saved);
+        assertEquals("조사 메모", request("GET", url, null, 200).required("memoText").asText());
+        String structured = "ScamGuard.memo/1\n" + json.writeValueAsString(
+                Map.of("evidence", java.util.List.of("공식 안내"), "note", "직접 쓴 메모\n두 번째 줄"));
+        var structuredRequest = Map.of("eventId", UUID.randomUUID(), "memoText", structured);
+        JsonNode structuredResponse = request("PUT", url, structuredRequest, 200);
+        assertEquals(structuredResponse, request("PUT", url, structuredRequest, 200));
+        assertEquals(structured, request("GET", url, null, 200).required("memoText").asText());
         String maximum = "가".repeat(5000);
         request("PUT", url, Map.of("eventId",UUID.randomUUID(),"memoText",maximum), 200);
         assertEquals(saved, request("PUT", url, first, 200));
@@ -210,11 +218,11 @@ class InvestigationHttpTests {
         request("PUT", url, Map.of("eventId",UUID.randomUUID(),"memoText",maximum + "가"), 400);
         request("PUT", url, Map.of("eventId",UUID.randomUUID()), 400);
         request("PUT", url, Map.of("memoText",""), 400);
-        assertEquals(3, request("PUT", url, Map.of("eventId",UUID.randomUUID(),"memoText",""), 200)
+        assertEquals(4, request("PUT", url, Map.of("eventId",UUID.randomUUID(),"memoText",""), 200)
                 .required("sequenceNo").asInt());
         assertEquals("", request("GET", url, null, 200).required("memoText").asText());
-        assertEquals(3, events(session));
-        assertEquals(3, jdbc.queryForObject("""
+        assertEquals(4, events(session));
+        assertEquals(4, jdbc.queryForObject("""
                 SELECT count(*) FROM action_event WHERE session_id=? AND event_name='NOTE_SAVED'
                   AND object_id='NOTEBOOK' AND length(event_data->>'memoHash')=64
                 """, Integer.class, UUID.fromString(session)));

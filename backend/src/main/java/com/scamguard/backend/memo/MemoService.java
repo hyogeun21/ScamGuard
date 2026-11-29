@@ -15,6 +15,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.scamguard.backend.session.SessionStateLock;
+
 @Service
 public class MemoService {
 
@@ -24,6 +26,20 @@ public class MemoService {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    private String memoColumn() {
+        // The project DDL and older local databases use different column names.
+        // Resolve the same relation as the unqualified SELECT/UPDATE for this transaction.
+        return jdbcTemplate.queryForObject("""
+                SELECT attname
+                FROM pg_catalog.pg_attribute
+                WHERE attrelid = 'play_session_state'::regclass
+                  AND attnum > 0 AND NOT attisdropped
+                  AND attname IN ('memo_txt', 'memo_text')
+                ORDER BY (attname = 'memo_txt') DESC
+                LIMIT 1
+                """, String.class);
+    }
+
     @Transactional
     public Map<String, Object> saveMemo(
             UUID sessionId,
@@ -31,6 +47,7 @@ public class MemoService {
             String memoText
     ) {
 
+        SessionStateLock.acquire(jdbcTemplate, sessionId);
         List<SessionInfo> sessions = jdbcTemplate.query(
                 """
                 SELECT
@@ -40,7 +57,6 @@ public class MemoService {
                 JOIN play_session ps
                     ON ps.session_id = pss.session_id
                 WHERE pss.session_id = ?
-                FOR UPDATE OF pss
                 """,
                 (rs, rowNum) -> new SessionInfo(
                         rs.getString("status"),
@@ -119,10 +135,10 @@ public class MemoService {
         jdbcTemplate.update(
                 """
                 UPDATE play_session_state
-                SET memo_txt = ?,
+                SET %s = ?,
                     updated_at = NOW()
                 WHERE session_id = ?
-                """,
+                """.formatted(memoColumn()),
                 memoText,
                 sessionId
         );
@@ -215,15 +231,15 @@ public class MemoService {
                 """
                 SELECT
                     ps.status,
-                    pss.memo_txt
+                    COALESCE(pss.%s, '') AS memo_value
                 FROM play_session_state pss
                 JOIN play_session ps
                     ON ps.session_id = pss.session_id
                 WHERE pss.session_id = ?
-                """,
+                """.formatted(memoColumn()),
                 (rs, rowNum) -> new MemoInfo(
                         rs.getString("status"),
-                        rs.getString("memo_txt")
+                        rs.getString("memo_value")
                 ),
                 sessionId
         );

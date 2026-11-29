@@ -38,7 +38,9 @@ public class QuestionEventHandler implements EventHandler {
         if (!containsId(
                 state.path("unlockedQuestionIds"),
                 targetId
-        )) {
+        ) || !content.path("messages").valueStream().anyMatch(message ->
+                containsId(state.path("unlockedMessageIds"), message.path("id").asText())
+                        && containsId(message.path("questionIds"), targetId))) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "아직 선택할 수 없는 질문입니다."

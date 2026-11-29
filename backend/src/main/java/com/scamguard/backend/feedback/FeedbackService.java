@@ -127,6 +127,7 @@ public class FeedbackService {
                     pd.response_action,
                     pd.reason,
                     sc.case_type,
+                    sc.evaluation_rules::text AS evaluation_rules,
                     sc.content::text AS content
                 FROM play_evaluation pe
                 JOIN play_decision pd
@@ -148,6 +149,7 @@ public class FeedbackService {
                         rs.getString("response_action"),
                         rs.getString("reason"),
                         rs.getString("case_type"),
+                        jsonMapper.readTree(rs.getString("evaluation_rules")),
                         rs.getString("content")
                 ),
                 sessionId
@@ -415,9 +417,19 @@ public class FeedbackService {
     private FeedbackResult createFallback(
             FeedbackData data
     ) {
+        JsonNode completed = jsonMapper.readTree(data.completedChecks());
+        JsonNode missed = jsonMapper.readTree(data.missedChecks());
+        JsonNode rules = data.evaluationRules();
+        int judgmentScore = data.correct() ? rules.required("judgmentScore").asInt() : 0;
+        JsonNode responseScores = rules.required("responseScores");
+        int responseScore = responseScores.required(data.responseAction()).asInt();
+        int investigationScore = data.score() - judgmentScore - responseScore;
+
         String summary = data.correct()
-                ? "사기 여부를 올바르게 판단했습니다. 조사 과정도 함께 점검해 보세요."
-                : "이번 사례의 판단은 정답과 달랐습니다. 확인하지 않은 단서를 다시 살펴보세요.";
+                ? "사기 여부를 올바르게 판단했습니다."
+                : "이번 사례의 판단은 정답과 달랐습니다.";
+        summary += " 판단 %d점, 조사 %d점, 대응 %d점입니다."
+                .formatted(judgmentScore, investigationScore, responseScore);
 
         List<String> strengths = new ArrayList<>();
         List<String> improvements = new ArrayList<>();
@@ -425,23 +437,37 @@ public class FeedbackService {
         if (data.correct()) {
             strengths.add("사기 여부를 올바르게 구분했습니다.");
         } else {
-            improvements.add("정상 사례와 사기 사례의 차이를 다시 확인하세요.");
+            improvements.add(completed.isEmpty()
+                    ? "요청 내용과 공식 안내를 비교해 정상 또는 사기로 판단할 근거를 찾아보세요."
+                    : "확인한 근거가 최종 판단을 뒷받침하는지, 반대로 해석할 단서는 없는지 짚어보세요.");
         }
 
-        JsonNode completed =
-                jsonMapper.readTree(data.completedChecks());
-
-        JsonNode missed =
-                jsonMapper.readTree(data.missedChecks());
-
         if (!completed.isEmpty()) {
-            strengths.add("평가에 반영되는 조사 행동을 수행했습니다.");
+            strengths.add("평가에 반영되는 조사 행동을 수행했습니다. %d개 항목을 확인했습니다."
+                    .formatted(completed.size()));
         }
 
         if (!missed.isEmpty()) {
             improvements.add(
-                    "확인하지 못한 중요 조사 항목이 있습니다."
+                    "확인하지 못한 중요 조사 항목이 %d개 있습니다.".formatted(missed.size())
             );
+        }
+
+        String bestAction = data.responseAction();
+        for (var entry : responseScores.properties()) {
+            if (entry.getValue().asInt() > responseScores.path(bestAction).asInt()) {
+                bestAction = entry.getKey();
+            }
+        }
+        String selection = "선택한 대응은 ‘%s’이며, 이 사례에서 %d점입니다."
+                .formatted(responseLabel(data.responseAction()), responseScore);
+        String recommendation;
+        if (bestAction.equals(data.responseAction())) {
+            strengths.add(selection + " 이 사례의 최고 대응 점수입니다.");
+            recommendation = "다음 사례에서도 요청 내용을 공식 안내와 대조한 뒤 대응을 선택하세요.";
+        } else {
+            improvements.add(selection);
+            recommendation = "같은 상황에서는 ‘%s’ 대응을 고려하세요.".formatted(responseLabel(bestAction));
         }
 
         if (strengths.isEmpty()) {
@@ -450,7 +476,7 @@ public class FeedbackService {
 
         if (improvements.isEmpty()) {
             improvements.add(
-                    "다른 확인 경로도 활용해 판단 근거를 강화하세요."
+                    "다음 사례에서도 판단을 뒷받침한 근거를 자신의 말로 정리해 보세요."
             );
         }
 
@@ -458,9 +484,22 @@ public class FeedbackService {
                 summary,
                 strengths,
                 improvements,
-                "중요한 요청은 공식 홈페이지나 공식 연락처로 별도 확인하세요.",
+                recommendation,
                 "FALLBACK"
         );
+    }
+
+    private String responseLabel(String action) {
+        return switch (action) {
+            case "CONTINUE_OFFICIAL" -> "공식 채용 절차 계속하기";
+            case "CONTINUE_VERIFIED_WORK" -> "확인된 업무 계속하기";
+            case "VERIFY_OFFICIAL" -> "공식 경로로 확인하기";
+            case "REFUSE_PERSONAL_DEPOSIT" -> "개인 자금 선입금 거절하기";
+            case "STOP_AND_REPORT" -> "중단하고 신고하기";
+            case "SUBMIT_UNVERIFIED" -> "확인되지 않은 경로로 자료 제출하기";
+            case "TRANSFER_UNVERIFIED" -> "확인되지 않은 요청에 송금하기";
+            default -> action;
+        };
     }
 
     private List<String> toStringList(JsonNode array) {
@@ -511,6 +550,7 @@ public class FeedbackService {
             String responseAction,
             String reason,
             String caseType,
+            JsonNode evaluationRules,
             String content
     ) {}
 

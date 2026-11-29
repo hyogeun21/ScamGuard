@@ -26,6 +26,7 @@ public class SessionAbandonService {
             UUID sessionId
     ) {
 
+        SessionStateLock.acquire(jdbcTemplate, sessionId);
         List<String> statuses = jdbcTemplate.query(
                 """
                 SELECT ps.status
@@ -33,7 +34,6 @@ public class SessionAbandonService {
                 JOIN play_session ps
                     ON ps.session_id = pss.session_id
                 WHERE pss.session_id = ?
-                FOR UPDATE OF pss
                 """,
                 (rs, rowNum) -> rs.getString("status"),
                 sessionId

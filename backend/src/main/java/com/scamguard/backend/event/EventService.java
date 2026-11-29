@@ -13,6 +13,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.scamguard.backend.session.SessionStateLock;
+
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ArrayNode;
@@ -260,6 +262,7 @@ public class EventService {
             Long elapsedMs,
             String selectedResult
     ) {
+        SessionStateLock.acquire(jdbcTemplate, sessionId);
         List<SessionData> sessions = jdbcTemplate.query(
                 """
                 SELECT
@@ -274,7 +277,6 @@ public class EventService {
                 JOIN scenario_case sc
                     ON sc.case_id = ps.case_id
                 WHERE pss.session_id = ?
-                FOR UPDATE OF pss
                 """,
                 (rs, rowNum) -> new SessionData(
                         rs.getString("status"),
