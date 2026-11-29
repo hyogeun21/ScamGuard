@@ -119,7 +119,7 @@ public class MemoService {
         jdbcTemplate.update(
                 """
                 UPDATE play_session_state
-                SET memo_text = ?,
+                SET memo_txt = ?,
                     updated_at = NOW()
                 WHERE session_id = ?
                 """,
@@ -215,7 +215,7 @@ public class MemoService {
                 """
                 SELECT
                     ps.status,
-                    pss.memo_text
+                    pss.memo_txt
                 FROM play_session_state pss
                 JOIN play_session ps
                     ON ps.session_id = pss.session_id
@@ -223,7 +223,7 @@ public class MemoService {
                 """,
                 (rs, rowNum) -> new MemoInfo(
                         rs.getString("status"),
-                        rs.getString("memo_text")
+                        rs.getString("memo_txt")
                 ),
                 sessionId
         );

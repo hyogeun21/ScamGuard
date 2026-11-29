@@ -76,6 +76,29 @@ public class EventService {
                 );
             }
 
+            // 정산에 연결된 실제 업무 ID 조회
+            List<String> taskIds = jdbcTemplate.query(
+                    """
+                    SELECT task_id
+                    FROM session_settlement
+                    WHERE session_id = ?
+                      AND settlement_id = ?
+                    """,
+                    (rs, rowNum) -> rs.getString("task_id"),
+                    sessionId,
+                    settlementId
+            );
+
+            if (taskIds.size() != 1) {
+                throw new IllegalStateException(
+                        "정산 변경 대상을 찾을 수 없습니다: "
+                                + settlementId
+                );
+            }
+
+            String taskId = taskIds.get(0);
+
+            // 정답 여부 조건 확인
             if (!requiredCorrectResult.isMissingNode()) {
 
                 if (!requiredCorrectResult.isBoolean()) {
@@ -84,15 +107,9 @@ public class EventService {
                     );
                 }
 
-                if (!"WORK_TASK_COMPLETED".equals(eventName)) {
-                    throw new IllegalStateException(
-                            "업무 검수 이벤트가 아닌 곳에서 정답 조건을 사용했습니다."
-                    );
-                }
-
                 JsonNode taskResult = state
                         .path("completedTaskResults")
-                        .path(targetId);
+                        .path(taskId);
 
                 JsonNode correctNode =
                         taskResult.path("correct");
@@ -100,7 +117,7 @@ public class EventService {
                 if (!correctNode.isBoolean()) {
                     throw new IllegalStateException(
                             "검수 정답 기록을 찾을 수 없습니다: "
-                                    + targetId
+                                    + taskId
                     );
                 }
 
@@ -115,6 +132,7 @@ public class EventService {
                 }
             }
 
+            // 이미 지급된 정산은 차단 상태로 변경하지 않음
             int updatedRows = jdbcTemplate.update(
                     """
                     UPDATE session_settlement
@@ -124,23 +142,27 @@ public class EventService {
                     WHERE session_id = ?
                       AND settlement_id = ?
                       AND task_id = ?
+                      AND NOT (
+                          settlement_status = 'PAID'
+                          AND ? = 'BLOCKED'
+                      )
                     """,
                     settlementStatus,
                     paidAmountNode.asInt(),
                     sessionId,
                     settlementId,
-                    targetId
+                    taskId,
+                    settlementStatus
             );
 
             if (updatedRows != 1) {
                 throw new IllegalStateException(
-                        "정산 변경 대상을 찾을 수 없습니다: "
+                        "정산 변경이 허용되지 않거나 대상을 찾을 수 없습니다: "
                                 + settlementId
                 );
             }
         }
     }
-
 
     private void applyWithdrawalPolicyUpdate(
             JsonNode effects,
@@ -398,6 +420,32 @@ public class EventService {
         JsonNode selectedVariants =
                 state.path("selectedVariants");
 
+        JsonNode existingTriggeredIds =
+                state.path("triggeredTriggerIds");
+
+        ArrayNode triggeredTriggerIds;
+
+        if (existingTriggeredIds.isMissingNode()) {
+
+            triggeredTriggerIds = state.arrayNode();
+
+            state.set(
+                    "triggeredTriggerIds",
+                    triggeredTriggerIds
+            );
+
+        } else if (existingTriggeredIds.isArray()) {
+
+            triggeredTriggerIds =
+                    (ArrayNode) existingTriggeredIds;
+
+        } else {
+
+            throw new IllegalStateException(
+                    "트리거 실행 기록이 올바르지 않습니다."
+            );
+        }
+
         for (JsonNode trigger : content.path("triggers")) {
 
             if (!"ACTION_COMPLETED".equals(
@@ -420,6 +468,29 @@ public class EventService {
                     );
 
             if (!matches) {
+                continue;
+            }
+
+            String triggerId =
+                    trigger.path("id").asText();
+
+            if (triggerId.isBlank()) {
+                throw new IllegalStateException(
+                        "트리거 ID가 존재하지 않습니다."
+                );
+            }
+
+            boolean alreadyTriggered = false;
+
+            for (JsonNode triggeredId : triggeredTriggerIds) {
+
+                if (triggerId.equals(triggeredId.asText())) {
+                    alreadyTriggered = true;
+                    break;
+                }
+            }
+
+            if (alreadyTriggered) {
                 continue;
             }
 
@@ -499,6 +570,8 @@ public class EventService {
                 currentStepId = nextStepId;
                 state.put("currentStepId", nextStepId);
             }
+
+            triggeredTriggerIds.add(triggerId);
         }
 
         Integer sequenceNo = jdbcTemplate.queryForObject(
