@@ -1,3 +1,4 @@
+import { evaluationDetails } from "./evaluationDetails.js";
 import { actionSnapshot } from "./actionLog.js";
 // API 키를 이 프런트엔드에 넣지 마세요. 실제 AI 호출은 별도 백엔드에서 처리합니다.
 export const PREVENTION_TIPS = [
@@ -71,6 +72,7 @@ export function validateEvaluation(value) {
       throw new Error("평가 응답 형식이 올바르지 않습니다.");
   return {
     score: value.score,
+    ...evaluationDetails(value),
     strengths: [...value.strengths],
     improvements: [...value.improvements],
     preventionTips: [...value.preventionTips],

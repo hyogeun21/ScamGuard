@@ -1,3 +1,4 @@
+import { renderEvaluationResult } from "./evaluationResultUI";
 import { investigationSummary, downloadActionLog } from "./actionLog";
 import {
   createEvaluationClient,
@@ -261,31 +262,4 @@ function renderWaiting(s) {
       ),
     );
 }
-function renderResult(s) {
-  const result = s.run.evaluation;
-  s.content.append(doorAction(s, "행동 로그 JSON 저장", () => downloadActionLog(s.run)));
-  s.title.textContent = result.isDemo ? "테스트 평가 결과" : "AI 평가 결과";
-  s.content.append(
-    modeNotice(s),
-    paragraph(`${result.score} / 100점`, "sg-score"),
-  );
-  for (const [title, key] of [
-    ["잘한 점", "strengths"],
-    ["부족한 점 · 개선할 점", "improvements"],
-    ["예방 팁", "preventionTips"],
-  ]) {
-    s.content.append(section(title));
-    if (!result[key].length)
-      s.content.append(s.caption("별도 피드백이 없습니다."));
-    for (const value of result[key]) s.content.append(s.bubble(value));
-  }
-  s.footer.append(
-    s.imageButton("retryGame", "다시도전하기", () => s.close()),
-    s.imageButton(
-      "pauseMain",
-      "메인메뉴로 돌아가기",
-      () => s.leave("Main"),
-      300,
-    ),
-  );
-}
+function renderResult(s) { renderEvaluationResult(s); }
