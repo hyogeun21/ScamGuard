@@ -1,0 +1,329 @@
+행동 로그 · 백엔드 서버 · AI 평가 연결 설명서
+작성일: 2026-11-29
+기준: action_log_patch.zip + evaluation_patch.zip 적용 상태
+대상: 백엔드/API 담당자, 서버 AI 평가 담당자, 프론트 연결 담당자
+모든 소스 경로는 package.json이 있는 프로젝트 루트 기준입니다.
+
+============================================================
+1. 행동 로그는 어디에 있는가?
+============================================================
+로그 구현 파일: src/game/actionLog.js
+실행 중 로그 데이터: Phaser registry의 runData.actionLog
+읽은 메시지 목록: runData.readMessages
+
+브라우저에서 실행 중인 플레이 상태(run)에 기록합니다.
+프로젝트 폴더에 로그 파일이 자동으로 생성되거나 누적되는 방식은 아닙니다.
+새 게임/다시하기/새로고침 시 이전 플레이 기록은 유지되지 않습니다.
+서버 DB 자동 저장이나 localStorage 복구는 현재 구현되어 있지 않습니다.
+
+수동 파일 저장:
+평가 결과 화면의 '행동 로그 JSON 저장' 버튼 클릭
+→ action_log_case_1.json 형태로 브라우저 다운로드.
+실제 저장 위치는 브라우저의 다운로드 설정에 따릅니다.
+파일은 선택적 내보내기 용도이고, AI 연결을 위해 파일 업로드할 필요는 없습니다.
+최종 제출 API의 JSON 본문에 같은 로그가 직접 포함됩니다.
+
+actionLog.js 함수:
+- logAction(run, type, detail): 순서·시간·시나리오·행동별 데이터 추가.
+- readMessage(run, message): 읽음 상태 저장 + 메시지 열람 이벤트 추가.
+- investigationSummary(run): 메시지/전화/컴퓨터 확인 요약.
+- actionSnapshot(run): 제출 당시 독립 JSON 스냅샷 생성.
+- downloadActionLog(run): 로그 JSON 다운로드.
+
+============================================================
+2. 프론트엔드 연결 위치
+============================================================
+[로그가 만들어지는 곳]
+src/game/smartphoneUI.js
+- 메시지 목록에서 본문을 선택할 때 readMessage 호출.
+- 읽음/안 읽음 아이콘도 run.readMessages 기준.
+
+src/game/smartphoneState.js
+- askMessageQuestion: 추가질문 및 답변 기록.
+- askCallQuestion: 전화 질문 및 답변 기록. 중첩 질문 경로 지원.
+
+src/game/computerUI.js
+- navigate에서 실제 조사 페이지 이동 시 computer_page 기록.
+- 초기 목록만 열거나 화면만 재렌더링하는 것은 조사 완료로 세지 않음.
+
+[서버에 전송하는 곳: 가장 중요]
+src/game/evaluation.js
+- createSubmission(run): 최종 제출 요청 JSON 작성.
+  investigation.behavior = actionSnapshot(run)
+- createEvaluationClient: 실제 fetch POST 요청, 오류/시간초과/취소 처리.
+- validateEvaluation: 서버 응답을 결과 화면용으로 검증.
+
+src/game/doorUI.js
+- initDoor: VITE_EVALUATION_URL을 읽어 평가 클라이언트 생성.
+- 최종제출 클릭 시 createSubmission 호출하여 제출 내용을 준비.
+- 확인창의 '예, 최종 판단 받기'에서 startEvaluation 실행 → 실제 API 요청.
+- 오류 재시도는 같은 pendingSubmission과 requestId 사용.
+- 확인창의 '아니요, 더 조사하기'는 방으로 복귀. 평가 요청하지 않음.
+
+[서버 응답을 보여주는 곳]
+src/game/evaluationDetails.js
+- correctVerdict, summary, feedbackDetail, breakdown 확장 필드 검증.
+- 4개 항목 최대점수 및 합계 검증.
+- scoreLevel: 점수 수준 기준.
+
+src/game/evaluationResultUI.js
+- 종합점수·수준·정오 판정·맞춤 피드백·항목별 점수·상세 피드백 표시.
+- 행동 로그 다운로드, 같은 시나리오 새로 시작, 메인메뉴 이동.
+
+src/game/state.js / scenes.js
+- 새 게임 상태 생성 및 시작 흐름.
+- 사용자ID/플레이 세션ID가 필요하면 별도 설계 후 확장할 위치.
+
+============================================================
+3. 서버 주소 설정과 요청 흐름
+============================================================
+프로젝트 루트 .env.local 생성:
+VITE_EVALUATION_URL=http://localhost:8000/api/evaluate
+VITE_DEMO_FAIL_ONCE=false
+
+주소와 포트는 예시입니다. 실제 백엔드 주소로 변경하세요.
+설정 후 npm run dev 재시작. 배포 빌드는 환경변수 설정 후 다시 빌드.
+비어 있으면 테스트 평가 모드이며 실제 AI 서버를 호출하지 않습니다.
+VITE_ 환경변수는 브라우저에 공개되므로 AI 비밀 키를 넣지 마세요.
+
+사용자 행동 → runData에 로그 누적
+→ 문에서 판단/근거 작성
+→ 최종제출: 답안과 로그 스냅샷 생성
+→ 확인: POST 평가 API
+→ 백엔드 검증/저장 → AI 채점 → 응답 검증 → 평가창 표시
+
+요청 헤더: Content-Type: application/json
+기본 시간초과: 20초
+현재 방식: 요청 하나에 JSON 결과 하나 반환.
+작업ID 폴링/SSE/스트리밍은 현재 미구현.
+개발·운영 환경의 CORS 또는 /api 프록시는 서버 담당자와 설정 필요.
+현재 인증 토큰/사용자 세션 헤더는 없음. 필요 시 fetch 옵션 확장.
+
+============================================================
+4. 평가 API 요청 JSON 예시
+============================================================
+아래 값과 문구는 형식을 설명하는 예시입니다.
+
+{
+  "schemaVersion": 1,
+  "requestId": "550e8400-e29b-41d4-a716-446655440000",
+  "scenarioId": 1,
+  "verdict": "scam",
+  "reason": "공식 연락처의 안내와 받은 메시지가 달랐습니다.",
+  "responseActions": [
+    {"id": "official", "done": true},
+    {"id": "compare", "done": true},
+    {"id": "privacy", "done": false},
+    {"id": "payment", "done": false},
+    {"id": "hiring", "done": true}
+  ],
+  "investigation": {
+    "memo": "조사 메모",
+    "objects": ["smartphone", "telephone", "computer", "door"],
+    "questions": ["smartphone:message-1:official", "telephone:call-1"],
+    "computerPages": ["home", "company"],
+    "behavior": {
+      "summary": {
+        "messages": {"checked": true, "ids": ["message-1"]},
+        "calls": {"checked": true, "ids": ["call-1"]},
+        "computer": {"checked": true, "ids": ["company"]}
+      },
+      "events": [
+        {
+          "sequence": 1,
+          "at": "2026-11-29T09:00:00.000Z",
+          "scenarioId": 1,
+          "type": "message_read",
+          "messageId": "message-1",
+          "title": "첫 번째 안내",
+          "sender": "담당자",
+          "body": "회사에서 받은 메시지 본문"
+        },
+        {
+          "sequence": 2,
+          "at": "2026-11-29T09:01:00.000Z",
+          "scenarioId": 1,
+          "type": "message_question",
+          "messageId": "message-1",
+          "questionId": "official",
+          "question": "공식적으로 확인할 수 있나요?",
+          "answer": "회사 측 답변"
+        },
+        {
+          "sequence": 3,
+          "at": "2026-11-29T09:02:00.000Z",
+          "scenarioId": 1,
+          "type": "call_question",
+          "questionPath": ["call-1"],
+          "question": "이 안내를 실제 진행하고 있나요?",
+          "answer": "공식 연락처의 답변",
+          "number": "시나리오의 공식 전화번호"
+        },
+        {
+          "sequence": 4,
+          "at": "2026-11-29T09:03:00.000Z",
+          "scenarioId": 1,
+          "type": "computer_page",
+          "pageId": "company",
+          "title": "기업 홈페이지",
+          "body": "확인한 회사 정보 본문"
+        }
+      ]
+    }
+  }
+}
+
+시나리오: 1 채용 / 2 재택부업 / 3 투자 리딩방 / 4 숙소예약.
+verdict: normal 또는 scam.
+reason: 공백만 입력 불가, 최대 10000자, 전송 전 앞뒤 공백 제거.
+responseActions: 공통 official/compare/privacy/payment와 전용 1개.
+전용ID: 1 hiring, 2 work, 3 investment, 4 lodging.
+done은 사용자가 했다고 체크한 자기보고입니다.
+
+행동 이벤트별 필드:
+- 공통: sequence, at(ISO UTC), scenarioId, type.
+- message_read: messageId, title, sender, body.
+- message_question: messageId, questionId, question, answer.
+- call_question: questionPath(문자열 배열), question, answer, number.
+- computer_page: pageId, title, body.
+콘텐츠에 없는 선택 필드는 JSON 직렬화 시 생략될 수 있습니다.
+전화 중첩 질문 예: questionPath:["call-1","follow-1"].
+요약 calls.ids에서는 call-1/follow-1처럼 /로 연결합니다.
+
+다운로드 로그 파일은 요청 전체와 모양이 다릅니다:
+{
+  "schemaVersion": 1,
+  "scenarioId": 1,
+  "summary": {"...": "위 behavior.summary와 동일 구조"},
+  "events": ["위 behavior.events와 동일한 이벤트 객체들"]
+}
+위 마지막 파일 예시는 구조 설명용 축약본입니다.
+파일에는 verdict/reason/responseActions/memo가 포함되지 않습니다.
+AI 평가에서는 파일 단독보다 최종 제출 API의 전체 JSON을 사용하세요.
+
+============================================================
+5. 확인 O/X와 로그 해석 규칙
+============================================================
+메시지 O: 본문을 최소 1개 열어봄.
+전화 O: 실제 전화 질문을 최소 1개 선택함.
+컴퓨터 O: 실제 세부 조사 페이지를 최소 1개 열어봄.
+창이나 메뉴만 여는 것은 해당 확인 완료와 다릅니다.
+O는 '모든 조사 완료'를 뜻하지 않습니다.
+
+- 메시지 재열람 이벤트는 남지만 readMessages/요약 ID는 중복 제거.
+- 같은 질문을 재전송하지 않는 기존 기능 때문에 질문 로그도 중복 생성되지 않음.
+- 컴퓨터 페이지 재방문은 이벤트에 남을 수 있지만 요약은 중복 제거.
+- 시간/순서는 남지만 체류시간이나 실제 독해 여부는 측정하지 않음.
+- computerPages에는 home이 있을 수 있음. 충실도 판단에는
+  실제 computer_page 이벤트와 요약의 세부 페이지 ID를 함께 확인.
+- objects에 smartphone이 있어도 메시지 본문을 읽었다는 뜻은 아님.
+- 전화 통합 UI도 내부 objects에는 telephone 기록이 별도로 남음.
+- 메모 편집 이력, 이동 좌표, 모든 버튼 클릭은 이번 로그 범위에 없음.
+- 현재 시나리오가 예시 문구이면 로그 본문에도 예시 문구가 들어감.
+
+============================================================
+6. 백엔드 담당자 작업
+============================================================
+1) POST 평가 엔드포인트 구현.
+2) 요청 스키마에 investigation.behavior.summary/events 수용.
+3) 요청 내용과 길이, ID, 타입 검증. 서버 기준 콘텐츠와 대조.
+4) 필요하면 requestId/scenarioId, 전체 제출 JSON, 결과를 DB에 저장.
+   DB/로그 파일 경로와 저장 방식은 서버 담당자가 정해야 하며 현재 프론트에 없음.
+5) AI 평가 담당 모듈에 행동 로그 + 근거 + 메모 + 대응행동 + 기준 시나리오 전달.
+6) AI 출력을 아래 JSON 계약에 맞게 검증·정규화 후 브라우저에 반환.
+7) requestId 기준 재시도 중복 처리 정책 구현.
+
+주의:
+- 같은 제출 오류 재시도는 같은 requestId. 입력창에서 새 최종제출하면 새 ID.
+- 프론트 시간초과/취소가 서버의 AI 작업 취소를 보장하지 않음.
+- 현재 오류 JSON의 message는 프론트가 읽지 않고 HTTP 상태 오류를 표시.
+  별도 오류 코드/문구가 필요하면 evaluation.js의 실패 응답 처리와 함께 수정.
+- 인증, sessionId, userId, contentVersion은 현재 요청에 없음.
+  필요 시 프론트/서버 양쪽 스키마를 합의해 추가.
+- 클라이언트가 보낸 로그·시간·답변은 수정 가능. 신뢰가 필요한 평가는
+  서버 기준 콘텐츠와 검증하고 필요하면 별도 서버 이벤트 수집을 설계.
+
+============================================================
+7. AI 담당자 작업 및 배점
+============================================================
+AI는 investigation.behavior.events를 실제 조사 증거로 활용하고,
+summary는 채널별 조사 유무를 빠르게 확인하는 보조 자료로 사용합니다.
+
+총 100점:
+- investigation: 조사 충실도 35점
+- reasoning: 판단 근거 30점
+- response: 대응 행동 25점
+- clarity: 설명 명확성 10점
+
+조사 충실도 판단 시 단순 클릭 횟수보다 고유 핵심 단서 확인,
+공식 연락처 질문, 자료 교차 비교 등을 기준 콘텐츠와 대조하세요.
+같은 메시지 재열람 횟수만으로 점수를 계속 올리지 않도록 기준을 정하세요.
+정상/사기 정답은 서버 기준 시나리오에서 결정해야 합니다.
+사용자 verdict를 그대로 실제 정답으로 복사하면 정오 평가가 되지 않습니다.
+기록이 없으면 조사를 했다고 추정하지 않도록 평가 기준에 명시하세요.
+구체적인 부분점수 정책은 AI/교육 콘텐츠 담당자가 확정해야 합니다.
+
+최종 응답 예시:
+{
+  "score": 86,
+  "correctVerdict": "scam",
+  "summary": "의심하고 확인하는 습관이 좋아요",
+  "feedbackDetail": "공식 홈페이지와 대표번호를 교차 확인한 점이 좋았습니다.",
+  "strengths": ["문자 속 번호와 별도로 공식 연락처를 확인했습니다."],
+  "improvements": ["담당자 소속도 조사 초반에 확인하면 좋습니다."],
+  "preventionTips": ["중단 후 공식 채널로 재확인하세요."],
+  "breakdown": {
+    "investigation": {"score": 28, "feedback": "핵심 단서를 확인했어요"},
+    "reasoning": {"score": 25, "feedback": "공식 절차를 근거로 판단했어요"},
+    "response": {"score": 23, "feedback": "정보 제공 전에 재확인했어요"},
+    "clarity": {"score": 10, "feedback": "판단 이유를 구체적으로 작성했어요"}
+  }
+}
+
+응답은 data 등으로 감싸지 않은 최상위 JSON 객체입니다.
+- score는 숫자 0~100.
+- strengths/improvements/preventionTips는 문자열 배열. 빈 배열 허용.
+- correctVerdict는 normal/scam.
+- summary, feedbackDetail은 문자열.
+- breakdown은 제공 시 4개 항목 모두 필수. score 숫자, feedback 문자열.
+- 항목 최대점수를 넘으면 실패, 항목 합계와 score가 다르면 실패.
+- 순수 JSON으로 반환. 마크다운 코드블록이나 설명문을 함께 보내지 않음.
+- AI가 낸 결과는 백엔드에서 검증한 뒤 반환하세요.
+
+기존 응답과 호환하려고 correctVerdict/summary/feedbackDetail/breakdown은
+프론트 검증상 선택 필드지만, 새 평가창을 완전히 채우려면 모두 제공하세요.
+없으면 정답 정보 없음/항목별 평가 미제공 표시.
+프론트가 총점으로 항목별 점수나 정답을 임의 생성하지 않습니다.
+
+화면 매핑:
+score → 종합점수 링·총점.
+scoreLevel(score) → 매우 우수(90+)/우수(80+)/보통(60+)/보완 필요.
+correctVerdict와 제출 verdict 비교 → 정답입니다/틀렸습니다.
+summary → 로봇 아이콘 옆 간단 평가.
+feedbackDetail → 그 아래 세부 평가.
+breakdown → 4개 항목의 평가와 점수.
+strengths → 잘한 점 / improvements → 보완해야 하는 점.
+preventionTips → 기억해야 하는 원칙.
+
+============================================================
+8. 연결 검증 순서
+============================================================
+1) action_log_patch 후 evaluation_patch 적용 확인.
+2) .env.local 평가 URL 설정, 프론트 재시작, 백엔드 실행.
+3) 메시지 열람/추가질문, 전화 질문, 컴퓨터 세부 조사 수행.
+4) 최종제출 확인창의 3개 O/X 확인.
+5) 확인 클릭 후 Network에서 investigation.behavior.events 실제 전송 확인.
+6) 서버 로그/DB 수신 확인, AI에 전달한 입력 확인.
+7) 네 항목 점수 합계와 총점, 정답/오답, 피드백 영역 확인.
+8) 오류·시간초과·같은 requestId 재시도 확인.
+9) 결과의 로그 JSON 저장 버튼으로 파일 다운로드 확인.
+10) 다시하기에서 같은 시나리오의 기록 초기화 확인.
+
+관련 자동검사:
+tests/actionLog.test.js
+tests/evaluation.test.js
+tests/evaluationDetails.test.js
+npm test / npm run build
+
+이 문서는 현재 프론트 소스를 확인해 작성했습니다.
+실제 백엔드 서버 명세와 접속 정보가 없으므로 실서버 통신 검증은 하지 않았습니다.
