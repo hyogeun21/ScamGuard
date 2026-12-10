@@ -55,7 +55,7 @@ public final class FeedbackClient {
         }
         var request = MessageCreateParams.builder()
                 .model(model)
-                .maxTokens(1200)
+                .maxTokens(16000)
                 .system(PROMPT)
                 .addUserMessage(JSON.writeValueAsString(input))
                 .build();

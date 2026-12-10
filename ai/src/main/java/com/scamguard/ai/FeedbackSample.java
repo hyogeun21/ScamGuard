@@ -16,7 +16,7 @@ public final class FeedbackSample {
             System.err.println("ANTHROPIC_API_KEY 설정이 필요합니다.");
             System.exit(2);
         }
-        String model = System.getenv().getOrDefault("ANTHROPIC_MODEL", "claude-sonnet-5");
+        String model = System.getenv().getOrDefault("ANTHROPIC_MODEL", "claude-haiku-5-5");
         var client = AnthropicOkHttpClient.builder().apiKey(key)
                 .timeout(Duration.ofSeconds(20)).maxRetries(0).build();
         int status = 0;

@@ -22,7 +22,7 @@ class ClaudeFeedback {
     ClaudeFeedback(
             @Value("${scamguard.ai.enabled:false}") boolean enabled,
             @Value("${scamguard.ai.api-key:}") String key,
-            @Value("${scamguard.ai.model:claude-sonnet-5}") String model,
+            @Value("${scamguard.ai.model:claude-haiku-5-5}") String model,
             @Value("${scamguard.ai.timeout:20s}") Duration timeout
     ) {
         this(enabled && !key.isBlank()

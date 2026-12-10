@@ -46,7 +46,7 @@ class FeedbackClientTest {
             keyHeader.set(exchange.getRequestHeaders().getFirst("x-api-key"));
             versionHeader.set(exchange.getRequestHeaders().getFirst("anthropic-version"));
             byte[] body = json.writeValueAsBytes(Map.of(
-                    "id", "msg_test", "type", "message", "role", "assistant", "model", "claude-sonnet-5",
+                    "id", "msg_test", "type", "message", "role", "assistant", "model", "claude-haiku-5-5",
                     "content", List.of(Map.of("type", "text", "text", responseText)),
                     "stop_reason", stopReason, "usage", Map.of("input_tokens", 100, "output_tokens", 60)));
             exchange.getResponseHeaders().add("Content-Type", "application/json");
@@ -58,7 +58,7 @@ class FeedbackClientTest {
         server.start();
         sdk = AnthropicOkHttpClient.builder().apiKey("local-test")
                 .baseUrl("http://127.0.0.1:" + server.getAddress().getPort()).maxRetries(0).build();
-        client = new FeedbackClient(sdk, "claude-sonnet-5");
+        client = new FeedbackClient(sdk, "claude-haiku-5-5");
         responseText = output.toString();
     }
 
@@ -74,7 +74,7 @@ class FeedbackClientTest {
         assertEquals("local-test", keyHeader.get());
         assertEquals("2023-06-01", versionHeader.get());
         JsonNode body = request.get();
-        assertEquals("claude-sonnet-5", body.path("model").asText());
+        assertEquals("claude-haiku-5-5", body.path("model").asText());
         assertTrue(body.path("system").asText().contains("verifiedFacts"));
         assertEquals(input, json.readTree(body.at("/messages/0/content").asText()));
     }
