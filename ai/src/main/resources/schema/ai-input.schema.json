@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scamguard/ai-input/v1",
+  "title": "ScamGuard AI 피드백 입력",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["scenarioId", "caseType", "difficulty", "caseSummary", "verifiedFacts", "performedActions",
+               "completedChecks", "missedChecks", "riskActions", "judgment", "reason", "responseAction",
+               "decisionCorrect", "score", "outcome", "preventionTips"],
+  "properties": {
+    "scenarioId": {"enum": ["JOB", "SIDE", "INV", "TRAVEL"], "description": "대표 시나리오"},
+    "caseType": {"enum": ["NORMAL", "SCAM"], "description": "실제 정답(scenario_case.case_type)"},
+    "difficulty": {"enum": ["EASY", "MEDIUM", "HARD"]},
+    "caseSummary": {"type": ["string", "null"], "description": "사건 상황 요약(scenario_case.content.caseSummary)"},
+    "verifiedFacts": {
+      "type": "array",
+      "description": "사례에서 확정된 사실관계(scenario_case.content.evidence). 사용자가 확인했다는 뜻이 아님",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["evidenceId", "fact"],
+        "properties": {
+          "evidenceId": {"type": ["string", "null"], "pattern": "^(JOB|SIDE|INV|TRAVEL)_EVIDENCE_[0-9]{3}$"},
+          "fact": {"type": "string"}
+        }
+      }
+    },
+    "performedActions": {
+      "type": "array",
+      "maxItems": 40,
+      "description": "action_event를 sequence_no 순으로, 같은 행동·대상 반복은 첫 1회만",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["order", "eventName", "targetId", "description"],
+        "properties": {
+          "order": {"type": "integer", "minimum": 1},
+          "eventName": {"type": "string"},
+          "targetId": {"type": ["string", "null"]},
+          "description": {"type": "string", "description": "이벤트 의미 + 대상 제목 + 확인 가능한 내용"}
+        }
+      }
+    },
+    "completedChecks": {"type": "array", "items": {"type": "string"}, "description": "play_evaluation.completed_checks 그대로"},
+    "missedChecks": {"type": "array", "items": {"type": "string"}, "description": "play_evaluation.missed_checks 그대로"},
+    "riskActions": {"type": "array", "items": {"type": "string"}, "description": "play_evaluation.risk_actions 그대로"},
+    "judgment": {"enum": ["NORMAL", "SCAM"]},
+    "reason": {"type": "string", "maxLength": 520, "description": "자유 입력 판단 근거(개인정보 마스킹·500자 제한 후)"},
+    "responseAction": {"enum": ["CONTINUE_OFFICIAL", "VERIFY_OFFICIAL", "STOP_AND_REPORT", "SUBMIT_UNVERIFIED"]},
+    "decisionCorrect": {"type": "boolean"},
+    "score": {"type": "integer", "minimum": 0, "maximum": 100},
+    "outcome": {"type": "string"},
+    "preventionTips": {"type": "array", "items": {"type": "string"}}
+  }
+}
