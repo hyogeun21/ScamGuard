@@ -22,9 +22,9 @@ SCAMGUARD_AI_MODEL=claude-haiku-5-5 SCAMGUARD_AI_EFFORT=medium ./mvnw test -Pliv
 - 입력: 테스트 세트 16플레이(4시나리오 × 정상·정상오판·사기·위험 행동)
 - 검증: `stop_reason == end_turn` 이고 응답 원문이 형식·내용 검증을 모두 통과해야 성공
 - 기록: `target/live-results/<플레이ID>.json` — model, stopReason, latencyMs, input/output/cacheRead 토큰, valid, violations, raw
-- 예상 비용: 16회 × 약 $0.002~0.004 ≈ **$0.05 미만** (Haiku 5.5, [03](03_Claude_API_연동설정_입출력명세.md) 6장)
+- 예상 비용: 16회 실측 약 **$0.011** (Haiku 5.5, [03](03_Claude_API_연동설정_입출력명세.md) 6장)
 
-**현재 상태: 미실행** — 이 작업 환경에는 API 키가 설정되어 있지 않아(사용자 선택: 모의 응답으로 테스트) 실호출 결과는 아직 없다. 키를 설정한 뒤 위 명령을 실행하면 `target/live-results/`에 결과가 생기며, [13](13_최종_테스트_결과.md)의 "라이브 검증" 표를 그 값으로 채우면 된다.
+**실행 결과(2026-12-10): 16 / 16 통과** — 모델 `claude-haiku-5-5`, 모두 `end_turn`, 검증 위반 0건. 입력 15,668 / 출력 12,227 / 캐시 읽기 64,959 토큰, 지연 3.6~9.8초(평균 4.7초), 비용 약 $0.011(플레이당 약 $0.0007). 플레이별 결과는 [13](13_최종_테스트_결과.md) 4장.
 
 ## 3. curl로 직접 확인 (백엔드 없이 프롬프트만 시험)
 
