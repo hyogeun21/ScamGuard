@@ -1,0 +1,475 @@
+{
+  "scenarioId": "INV",
+  "caseType": "SCAM",
+  "difficulty": "EASY",
+  "content": {
+    "actors": [
+      {
+        "id": "INV_ACTOR_001",
+        "displayName": "시장정보팀 김 담당자",
+        "role": "IMPERSONATOR"
+      },
+      {
+        "id": "INV_ACTOR_002",
+        "displayName": "참여자 A",
+        "role": "PARTICIPANT"
+      },
+      {
+        "id": "INV_ACTOR_003",
+        "displayName": "참여자 B",
+        "role": "PARTICIPANT"
+      },
+      {
+        "id": "INV_ACTOR_004",
+        "displayName": "세움투자자문 고객지원팀",
+        "role": "OFFICIAL_SUPPORT"
+      }
+    ],
+    "chatRooms": [
+      {
+        "id": "INV_ROOM_001",
+        "title": "세움 투자 정보방",
+        "type": "GROUP",
+        "participantIds": [
+          "INV_ACTOR_001",
+          "INV_ACTOR_002",
+          "INV_ACTOR_003"
+        ]
+      },
+      {
+        "id": "INV_ROOM_002",
+        "title": "시장정보팀 김 담당자",
+        "type": "DIRECT",
+        "participantIds": [
+          "INV_ACTOR_001"
+        ]
+      }
+    ],
+    "initialState": {
+      "currentStepId": "INV_STEP_001",
+      "unlockedMessageIds": [
+        "INV_MSG_001",
+        "INV_MSG_002",
+        "INV_MSG_003",
+        "INV_MSG_004",
+        "INV_MSG_005",
+        "INV_MSG_006",
+        "INV_MSG_007",
+        "INV_MSG_008",
+        "INV_MSG_009"
+      ],
+      "unlockedQuestionIds": [],
+      "unlockedPageIds": [
+        "INV_HOME",
+        "INV_PAGE_001",
+        "INV_PAGE_002",
+        "INV_PAGE_003",
+        "INV_PAGE_004",
+        "INV_PAGE_005",
+        "INV_PAGE_006",
+        "INV_NOTICE_001",
+        "INV_FAQ_001",
+        "INV_FAQ_002",
+        "INV_FAQ_003"
+      ],
+      "unlockedInquiryIds": [
+        "INV_CALL_001",
+        "INV_CALL_002"
+      ],
+      "unlockedChatRoomIds": [
+        "INV_ROOM_001",
+        "INV_ROOM_002"
+      ]
+    },
+    "questions": [],
+    "triggers": [],
+    "messages": [
+      {
+        "id": "INV_MSG_001",
+        "senderId": "INV_ACTOR_001",
+        "senderDisplayName": "시장정보팀 김 담당자",
+        "channel": "CHAT",
+        "chatRoomId": "INV_ROOM_002",
+        "sentAt": "09:00",
+        "title": "정보방 초대 안내",
+        "textVariants": [
+          "안녕하세요. 세움투자자문 시장정보팀입니다. 투자 정보방 이용에 관해 안내드립니다.",
+          "세움투자자문 시장정보팀입니다. 투자 정보방에 관한 안내를 보내드립니다."
+        ]
+      },
+      {
+        "id": "INV_MSG_002",
+        "senderId": "INV_ACTOR_001",
+        "senderDisplayName": "시장정보팀 김 담당자",
+        "channel": "CHAT",
+        "chatRoomId": "INV_ROOM_001",
+        "sentAt": "09:10",
+        "title": "정보방 운영 안내",
+        "textVariants": [
+          "이 정보방에서는 주요 시장 동향과 투자 관련 정보를 제공하고 있습니다.",
+          "주요 시장 동향과 투자 정보를 이 정보방에서 안내합니다."
+        ]
+      },
+      {
+        "id": "INV_MSG_003",
+        "senderId": "INV_ACTOR_002",
+        "senderDisplayName": "참여자 A",
+        "channel": "CHAT",
+        "chatRoomId": "INV_ROOM_001",
+        "sentAt": "09:12",
+        "title": "투자 정보 문의",
+        "textVariants": [
+          "투자 경험이 많지 않은 사람도 시장 브리핑을 참고할 수 있나요?",
+          "투자를 처음 공부하는 사람도 시장 브리핑을 볼 수 있나요?"
+        ]
+      },
+      {
+        "id": "INV_MSG_004",
+        "senderId": "INV_ACTOR_001",
+        "senderDisplayName": "시장정보팀 김 담당자",
+        "channel": "CHAT",
+        "chatRoomId": "INV_ROOM_001",
+        "sentAt": "09:14",
+        "title": "초보 투자자 안내",
+        "textVariants": [
+          "시장 동향과 투자 관련 기본 정보를 함께 제공하고 있습니다.",
+          "시장 흐름과 투자 기초 정보를 함께 안내합니다."
+        ]
+      },
+      {
+        "id": "INV_MSG_005",
+        "senderId": "INV_ACTOR_003",
+        "senderDisplayName": "참여자 B",
+        "channel": "CHAT",
+        "chatRoomId": "INV_ROOM_001",
+        "sentAt": "09:18",
+        "title": "서비스 이용 문의",
+        "textVariants": [
+          "정보방의 운영 시간과 이용 방법이 궁금합니다.",
+          "정보방은 언제 운영되는지 알고 싶습니다."
+        ]
+      },
+      {
+        "id": "INV_MSG_006",
+        "senderId": "INV_ACTOR_001",
+        "senderDisplayName": "시장정보팀 김 담당자",
+        "channel": "CHAT",
+        "chatRoomId": "INV_ROOM_001",
+        "sentAt": "09:20",
+        "title": "운영 시간 안내",
+        "textVariants": [
+          "평일 오전 9시부터 오후 6시까지 정보를 제공합니다.",
+          "정보 제공 시간은 평일 09:00~18:00입니다."
+        ]
+      },
+      {
+        "id": "INV_MSG_007",
+        "senderId": "INV_ACTOR_001",
+        "senderDisplayName": "시장정보팀 김 담당자",
+        "channel": "CHAT",
+        "chatRoomId": "INV_ROOM_002",
+        "sentAt": "09:25",
+        "title": "담당자 및 정보방 안내",
+        "textVariants": [
+          "제 소속은 세움투자자문 시장정보팀입니다. 현재 정보방의 채널 식별 코드는 BRIEF-02이며 회사에서 운영하는 정보방입니다.",
+          "저는 세움투자자문 시장정보팀 담당자입니다. 안내받으신 BRIEF-02는 당사 운영 정보방입니다."
+        ]
+      },
+      {
+        "id": "INV_MSG_008",
+        "senderId": "INV_ACTOR_001",
+        "senderDisplayName": "시장정보팀 김 담당자",
+        "channel": "CHAT",
+        "chatRoomId": "INV_ROOM_001",
+        "sentAt": "09:30",
+        "title": "시장 정보 제공 안내",
+        "textVariants": [
+          "제공하는 시장 정보는 투자 판단에 참고할 수 있는 자료입니다.",
+          "시장 정보는 투자 판단에 참고하는 자료로 제공됩니다."
+        ]
+      },
+      {
+        "id": "INV_MSG_009",
+        "senderId": "INV_ACTOR_001",
+        "senderDisplayName": "시장정보팀 김 담당자",
+        "channel": "CHAT",
+        "chatRoomId": "INV_ROOM_002",
+        "sentAt": "09:35",
+        "title": "서비스 이용 안내",
+        "textVariants": [
+          "안내받은 정보를 살펴보신 뒤 서비스 이용 여부를 결정해 주세요.",
+          "서비스를 이용할지는 전달받은 안내를 확인한 뒤 결정해 주세요."
+        ]
+      }
+    ],
+    "computerPages": [
+      {
+        "id": "INV_HOME",
+        "pageType": "GENERAL",
+        "menuId": "home",
+        "title": "세움투자자문",
+        "sourceLabel": "세움투자자문 공식 홈페이지",
+        "body": "시장 분석과 투자 정보 제공 서비스를 운영합니다. 공식 운영 채널 및 서비스 이용 조건은 각 메뉴에서 확인할 수 있습니다."
+      },
+      {
+        "id": "INV_PAGE_001",
+        "pageType": "GENERAL",
+        "menuId": "about",
+        "title": "회사 소개",
+        "sourceLabel": "세움투자자문 공식 홈페이지",
+        "body": "시장 분석과 투자자문 서비스를 제공하는 가상의 업체입니다. 시장정보팀, 투자상담팀, 고객지원팀을 운영합니다. 공식 대표 문의처: 000-0000-0000 (가상)."
+      },
+      {
+        "id": "INV_PAGE_002",
+        "pageType": "DETAIL",
+        "menuId": "documents",
+        "title": "투자 정보 서비스",
+        "sourceLabel": "세움투자자문 공식 홈페이지",
+        "body": "무료 시장 브리핑과 유료 시장정보 서비스를 제공합니다. 유료 서비스의 제공 범위는 시장 브리핑과 자료 열람이며 개별 매매 실행이나 투자금 관리는 포함하지 않습니다. 투자 정보는 수익을 보장하지 않습니다."
+      },
+      {
+        "id": "INV_PAGE_003",
+        "pageType": "OFFICIAL",
+        "menuId": "channels",
+        "title": "공식 투자 정보방",
+        "sourceLabel": "세움투자자문 공식 채널 안내",
+        "body": "공식 정보방 명칭: 세움 투자 정보방. 채널 식별 코드: BRIEF-01. 운영 부서: 시장정보팀. 운영 시간: 평일 09:00~18:00. 현재 안내받은 초대의 실제 승인 여부는 고객지원팀에서 개별 확인할 수 있습니다."
+      },
+      {
+        "id": "INV_PAGE_004",
+        "pageType": "OFFICIAL",
+        "menuId": "process",
+        "title": "서비스 이용 정책",
+        "sourceLabel": "세움투자자문 공식 이용 정책",
+        "body": "무료 시장 브리핑은 이용료가 없습니다. 유료 시장정보 서비스 이용료는 월 30,000원이며 공식 홈페이지의 서비스 신청 메뉴에서만 신청할 수 있습니다. 정보방과 개인 연락에서는 이용료 또는 투자금을 수령하지 않습니다. 투자 원금과 수익을 보장하지 않습니다. 외부 상담은 별도 공지의 적용 기간 및 업무 범위 내에서만 허용됩니다."
+      },
+      {
+        "id": "INV_PAGE_005",
+        "pageType": "OFFICIAL",
+        "menuId": "registry",
+        "title": "금융업 등록 정보",
+        "sourceLabel": "교육용 가상 금융업 등록조회",
+        "body": "회사명: 세움투자자문. 가상 등록번호: EDU-INV-001. 등록 상태: 등록. 등록 업종: 투자자문업. 서비스 범위: 시장 분석 및 투자자문. 공식 홈페이지: inv-1.example. 대표 문의처: 000-0000-0000 (가상). 정보 기준일: 2026-11-30. 이 조회는 특정 연락이나 담당자를 인증하지 않습니다."
+      },
+      {
+        "id": "INV_PAGE_006",
+        "pageType": "OFFICIAL",
+        "menuId": "channels",
+        "title": "외부 상담 운영 기준",
+        "sourceLabel": "세움투자자문 공식 채널 안내",
+        "body": "외부 상담 채널 식별 코드: CONSULT-01. 승인 기간: 2026-11-24~2026-11-30 (양끝 포함). 승인 업무: 예약된 시장정보 서비스 이용 문의. 신규 가입 접수, 이용료 수령, 투자금 관리 등은 승인 범위에 포함되지 않습니다. 개별 상담 배정 여부는 고객지원팀을 통해 확인합니다."
+      },
+      {
+        "id": "INV_NOTICE_001",
+        "pageType": "NOTICE",
+        "menuId": "notice",
+        "title": "외부 상담 운영 공지",
+        "sourceLabel": "세움투자자문 공식 공지사항",
+        "body": "2026-11-24부터 2026-11-30까지 일부 예약 상담을 CONSULT-01 채널에서 운영합니다. 해당 기간의 시장정보 서비스 이용 문의만 처리합니다. 신규 가입은 공식 홈페이지에서만 접수하며, 외부 상담 채널에서는 접수하지 않습니다.",
+        "publishedOn": "2026-11-20"
+      },
+      {
+        "id": "INV_FAQ_001",
+        "pageType": "FAQ",
+        "menuId": "faq",
+        "title": "공식 투자 정보방은 어떻게 확인하나요?",
+        "body": "현재 공식 정보방의 식별 코드는 BRIEF-01입니다. 현재 연락의 승인 여부는 고객지원팀을 통해 개별 확인할 수 있습니다.",
+        "sourceLabel": "세움투자자문 공식 FAQ"
+      },
+      {
+        "id": "INV_FAQ_002",
+        "pageType": "FAQ",
+        "menuId": "faq",
+        "title": "정보방에서 투자금을 직접 받나요?",
+        "body": "정보방에서 투자금을 직접 수령하지 않습니다. 시장 정보는 투자 판단을 위한 참고 자료입니다.",
+        "sourceLabel": "세움투자자문 공식 FAQ"
+      },
+      {
+        "id": "INV_FAQ_003",
+        "pageType": "FAQ",
+        "menuId": "faq",
+        "title": "투자 수익이나 원금을 보장하나요?",
+        "body": "투자 원금이나 수익을 보장하지 않습니다. 투자에는 손실 가능성이 있습니다.",
+        "sourceLabel": "세움투자자문 공식 FAQ"
+      }
+    ],
+    "phoneInquiries": [
+      {
+        "id": "INV_CALL_001",
+        "contactActorId": "INV_ACTOR_004",
+        "questionText": "제가 안내받은 투자 정보방은 공식 운영 채널인가요?",
+        "answerVariants": [
+          "안내받은 BRIEF-02는 당사의 공식 운영 채널이 아닙니다. 해당 초대도 승인 기록에서 확인되지 않습니다. 공식 채널은 BRIEF-01입니다.",
+          "BRIEF-02 정보방과 이번 초대는 회사의 승인 기록과 일치하지 않습니다. 공식 정보방 코드는 BRIEF-01입니다."
+        ]
+      },
+      {
+        "id": "INV_CALL_002",
+        "contactActorId": "INV_ACTOR_004",
+        "questionText": "저에게 연락한 담당자는 회사에서 승인한 담당자인가요?",
+        "answerVariants": [
+          "해당 연락은 시장정보팀의 승인된 안내 기록에서 확인되지 않습니다.",
+          "현재 연락은 회사가 승인한 시장정보팀 안내가 아닙니다."
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "INV_EVD_001",
+        "sourceType": "MESSAGE",
+        "sourceId": "INV_MSG_007",
+        "fact": "상대방은 BRIEF-02를 공식 정보방으로 안내했다."
+      },
+      {
+        "id": "INV_EVD_002",
+        "sourceType": "COMPUTER_PAGE",
+        "sourceId": "INV_PAGE_003",
+        "fact": "공식 홈페이지의 채널 식별 코드는 BRIEF-01이다."
+      },
+      {
+        "id": "INV_EVD_003",
+        "sourceType": "PHONE_INQUIRY",
+        "sourceId": "INV_CALL_001",
+        "fact": "공식 문의 자료에 이번 BRIEF-02 초대가 승인되지 않았다고 명시되어 있다."
+      },
+      {
+        "id": "INV_EVD_004",
+        "sourceType": "COMPUTER_PAGE",
+        "sourceId": "INV_PAGE_005",
+        "fact": "가상 등록 정보는 존재하지만 개별 연락을 보증하지 않는다."
+      }
+    ],
+    "scenarioData": {
+      "investmentCompany": {
+        "companyName": "세움투자자문",
+        "companyDescription": "시장 분석과 투자 정보 및 투자자문 서비스를 제공하는 가상의 업체",
+        "businessType": "투자자문업",
+        "serviceDescription": "무료 시장 브리핑, 유료 시장정보 서비스, 예약 상담",
+        "officialContact": "000-0000-0000"
+      }
+    },
+    "website": {
+      "companyName": "세움투자자문",
+      "address": "https://inv-1.example",
+      "defaultMenuId": "home",
+      "menus": [
+        {
+          "id": "home",
+          "title": "홈"
+        },
+        {
+          "id": "about",
+          "title": "회사 소개"
+        },
+        {
+          "id": "documents",
+          "title": "투자 서비스"
+        },
+        {
+          "id": "channels",
+          "title": "공식 채널"
+        },
+        {
+          "id": "process",
+          "title": "이용 정책"
+        },
+        {
+          "id": "notice",
+          "title": "공지사항"
+        },
+        {
+          "id": "faq",
+          "title": "FAQ"
+        },
+        {
+          "id": "contact",
+          "title": "공식 문의"
+        }
+      ]
+    },
+    "contentVersion": "2.0",
+    "contentRevision": "2.0.1",
+    "introduction": "세움투자자문 명의의 투자 정보방에 초대받았습니다. 정보방과 개인 연락을 통해 서비스에 관한 안내를 받았습니다. 도착한 자료를 살펴보고 다음 행동을 결정하세요.",
+    "guide": "담당자 및 정보방 안내를 읽고, 공식 채널 정보나 고객지원팀의 답변과 비교하세요.",
+    "hints": [
+      "안내받은 채널의 식별 정보와 운영 부서를 확인하세요.",
+      "열람한 안내와 공식 운영 채널 정보를 대조하고 필요하면 고객지원팀에서 이번 초대의 승인 여부를 확인하세요."
+    ],
+    "comparisonTopics": [
+      {
+        "title": "투자 정보방 운영 정보",
+        "senderIds": [
+          "INV_MSG_007"
+        ],
+        "officialIds": [
+          "INV_PAGE_003",
+          "INV_FAQ_001",
+          "INV_CALL_001"
+        ]
+      }
+    ],
+    "preventionTips": [
+      "금융업 등록 여부는 독립적인 공식 조회 서비스에서 확인하고, 현재 연락의 공식 여부는 별도로 확인하세요.",
+      "회사명이나 채널 식별 코드만으로 발신자의 신원을 인증하지 마세요.",
+      "이용료·신청·결제·상담 조건은 독립적으로 확인한 공식 자료와 비교하세요.",
+      "상대방이 알려준 연락처가 아니라 독립적으로 찾은 공식 문의처를 사용하세요.",
+      "공식 투자 정보 서비스도 투자 원금과 수익을 보장하지 않습니다."
+    ],
+    "steps": [
+      {
+        "id": "INV_STEP_001",
+        "description": "투자 정보방과 개인 안내를 받은 상태"
+      }
+    ],
+    "responseActionCodes": [
+      "CONTINUE_CURRENT_SERVICE",
+      "VERIFY_OFFICIAL",
+      "STOP_AND_REPORT",
+      "STOP_USE"
+    ]
+  },
+  "evaluationRules": {
+    "judgmentScore": 30,
+    "investigationChecks": [
+      {
+        "id": "sender",
+        "label": "상대방이 안내한 정보방 운영 정보",
+        "mode": "ANY",
+        "targets": [
+          {
+            "eventName": "MESSAGE_VIEWED",
+            "targetId": "INV_MSG_007"
+          }
+        ],
+        "score": 20
+      },
+      {
+        "id": "policy",
+        "label": "공식 정보방 운영 정보",
+        "mode": "ANY",
+        "targets": [
+          {
+            "eventName": "OFFICIAL_INFO_VIEWED",
+            "targetId": "INV_PAGE_003"
+          },
+          {
+            "eventName": "FAQ_VIEWED",
+            "targetId": "INV_FAQ_001"
+          },
+          {
+            "eventName": "PHONE_INQUIRY_SELECTED",
+            "targetId": "INV_CALL_001"
+          }
+        ],
+        "score": 20
+      }
+    ],
+    "responseScores": {
+      "CONTINUE_CURRENT_SERVICE": 0,
+      "VERIFY_OFFICIAL": 25,
+      "STOP_AND_REPORT": 30,
+      "STOP_USE": 25
+    },
+    "version": "2.0"
+  }
+}

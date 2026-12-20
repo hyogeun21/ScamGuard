@@ -1,0 +1,571 @@
+{
+  "scenarioId": "SIDE",
+  "caseType": "NORMAL",
+  "difficulty": "MEDIUM",
+  "content": {
+    "actors": [
+      {
+        "id": "SIDE_ACTOR_001",
+        "displayName": "소셜체크 채용 담당자",
+        "role": "RECRUITER"
+      },
+      {
+        "id": "SIDE_ACTOR_002",
+        "displayName": "소셜체크 공식 고객지원센터",
+        "role": "OFFICIAL_HR"
+      }
+    ],
+    "initialState": {
+      "currentStepId": "SIDE_STEP_001",
+      "unlockedMessageIds": [
+        "SIDE_MSG_001",
+        "SIDE_INFO_001",
+        "SIDE_INFO_003",
+        "SIDE_MSG_002"
+      ],
+      "unlockedQuestionIds": [],
+      "unlockedPageIds": [
+        "SIDE_PAGE_001",
+        "SIDE_PAGE_002",
+        "SIDE_PAGE_003",
+        "SIDE_FAQ_001",
+        "SIDE_NOTICE_001",
+        "SIDE_HOME",
+        "SIDE_FAQ_002",
+        "SIDE_FAQ_003"
+      ],
+      "unlockedInquiryIds": [
+        "SIDE_CALL_002"
+      ],
+      "unlockedTaskIds": [
+        "SIDE_TASK_001"
+      ]
+    },
+    "messages": [
+      {
+        "id": "SIDE_MSG_001",
+        "senderId": "SIDE_ACTOR_001",
+        "channel": "CHAT",
+        "sentAt": "10:08",
+        "textVariants": [
+          "안녕하세요. 소셜체크에서 SNS 홍보 문구 검수 업무를 안내드립니다. 먼저 여름 특별 할인 게시물을 살펴봐 주세요.",
+          "이번에 맡으실 일은 SNS 광고 문구를 원본과 비교하는 작업입니다. 첫 검수 대상은 여름 특별 할인 안내입니다.",
+          "소셜체크 재택 검수 업무에 참여해 주셔서 감사합니다. 여름 특별 할인 게시물의 내용이 정확한지 확인하는 것으로 시작하겠습니다."
+        ],
+        "senderDisplayName": "소셜체크 업무 담당자",
+        "title": "재택 업무 안내"
+      },
+      {
+        "id": "SIDE_MSG_002",
+        "senderId": "SIDE_ACTOR_001",
+        "channel": "CHAT",
+        "sentAt": "10:16",
+        "textVariants": [
+          "첫 번째 검수 건을 배정했습니다. 공식 할인 문구와 실제 게시물에 적힌 할인율을 비교해 결과를 제출해 주세요.",
+          "여름 특별 할인 게시물이 작업 목록에 올라왔습니다. 원본과 게시된 내용을 대조한 뒤 정상 또는 오류를 선택하시면 됩니다.",
+          "처음 맡으실 게시물은 여름 시즌 할인 안내입니다. 안내된 수치가 원문과 일치하는지 살펴보고 검수 결과를 알려주세요."
+        ],
+        "senderDisplayName": "소셜체크 업무 담당자",
+        "title": "첫 검수 업무"
+      },
+      {
+        "id": "SIDE_MSG_003",
+        "senderId": "SIDE_ACTOR_001",
+        "channel": "CHAT",
+        "sentAt": "10:24",
+        "textVariants": [
+          "첫 번째 게시물의 검수 결과를 접수했습니다. 이어서 무료배송 이벤트 안내를 확인해 주세요.",
+          "여름 특별 할인 검수가 제출됐습니다. 다음 작업은 무료배송 조건이 원본과 같은지 점검하는 일입니다.",
+          "첫 작업은 접수 처리했습니다. 이제 구매 금액에 따른 무료배송 안내를 비교해 주시면 됩니다."
+        ],
+        "senderDisplayName": "소셜체크 업무 담당자",
+        "title": "검수 진행 안내"
+      },
+      {
+        "id": "SIDE_MSG_004",
+        "senderId": "SIDE_ACTOR_001",
+        "channel": "CHAT",
+        "sentAt": "11:32",
+        "textVariants": [
+          "무료배송 안내 검수도 접수했습니다. 마지막으로 신규 회원 첫 구매 혜택 게시물을 확인해 주세요.",
+          "두 번째 작업까지 제출됐습니다. 남은 검수 건은 신규 회원 할인 금액이 정확한지 확인하는 것입니다.",
+          "이제 마지막 게시물만 남았습니다. 신규 가입 고객에게 안내한 첫 구매 혜택을 원본 문구와 비교해 주세요."
+        ],
+        "senderDisplayName": "소셜체크 업무 담당자",
+        "title": "후속 업무 안내"
+      },
+      {
+        "id": "SIDE_MSG_005",
+        "senderId": "SIDE_ACTOR_001",
+        "channel": "CHAT",
+        "sentAt": "11:40",
+        "textVariants": [
+          "세 건의 검수 결과가 모두 접수됐습니다. 정확하게 완료한 건의 보수는 회원 등급과 관계없이 출금할 수 있습니다.",
+          "모든 게시물 검수가 끝났습니다. 정산이 인정된 금액은 별도의 유료 등급 가입 없이 출금 신청이 가능합니다.",
+          "검수 내역이 정리됐습니다. 지급 대상 보수는 일반 회원도 공식 정산 기준에 따라 출금할 수 있으니 내역을 확인해 주세요."
+        ],
+        "senderDisplayName": "소셜체크 업무 담당자",
+        "title": "보수 정산 안내"
+      },
+      {
+        "id": "SIDE_MSG_006",
+        "senderId": "SIDE_ACTOR_001",
+        "channel": "CHAT",
+        "sentAt": "11:48",
+        "textVariants": [
+          "출금 과정에서 VIP 승급비나 별도 가입비는 받지 않습니다. 정산 내역을 확인해 주세요.",
+          "회원 등급을 올리기 위한 결제는 필요하지 않습니다. 인정된 보수는 안내된 출금 기준대로 처리됩니다.",
+          "추가 비용을 납부하실 일은 없습니다. 작업별로 인정된 보수를 확인한 뒤 출금 절차를 진행하시면 됩니다."
+        ],
+        "senderDisplayName": "소셜체크 업무 담당자",
+        "title": "추가 정산 안내"
+      },
+      {
+        "id": "SIDE_INFO_001",
+        "channel": "CHAT",
+        "senderId": "SIDE_ACTOR_001",
+        "sentAt": "10:16",
+        "textVariants": [
+          "소셜체크에서는 공식 홍보 문구와 실제 SNS 게시물의 내용을 비교합니다. 서로 같으면 NORMAL, 차이가 있으면 ERROR로 제출해 주세요.",
+          "게시물의 할인율이나 배송 조건이 원본과 일치하는지 확인하는 일입니다. 검수 결과는 정상 또는 오류로 표시하시면 됩니다.",
+          "원본 안내와 게시된 광고를 나란히 살펴보고 숫자나 문구에 차이가 있는지 판정합니다. 결과 선택지는 NORMAL과 ERROR입니다."
+        ],
+        "senderDisplayName": "소셜체크 업무 담당자",
+        "title": "SNS 게시물 검수 방법"
+      },
+      {
+        "id": "SIDE_INFO_002",
+        "channel": "CHAT",
+        "senderId": "SIDE_ACTOR_001",
+        "sentAt": "11:48",
+        "textVariants": [
+          "검수 보수를 출금하는 데 VIP 등급이나 유료 승급 절차는 필요하지 않습니다.",
+          "누적 보수 출금 조건 관련 안내드립니다. 검수 보수를 출금하는 데 VIP 등급이나 유료 승급 절차는 필요하지 않습니다."
+        ],
+        "senderDisplayName": "소셜체크 업무 담당자",
+        "title": "누적 보수 출금 조건"
+      },
+      {
+        "id": "SIDE_INFO_003",
+        "channel": "CHAT",
+        "senderId": "SIDE_ACTOR_001",
+        "sentAt": "10:16",
+        "textVariants": [
+          "각 게시물에 표시된 보수는 검수 결과가 정확할 때 인정됩니다. 작업마다 금액이 다를 수 있습니다.",
+          "보수는 게시물 단위로 정해져 있습니다. 원본과 비교한 판정이 맞아야 해당 건의 금액을 정산 대상으로 처리합니다.",
+          "정확하게 검수한 작업만 건별 보수가 쌓입니다. 지급 기준 금액은 업무 화면에서 미리 확인하실 수 있습니다."
+        ],
+        "senderDisplayName": "소셜체크 업무 담당자",
+        "title": "건별 보수 산정"
+      },
+      {
+        "id": "SIDE_INFO_004",
+        "channel": "CHAT",
+        "senderId": "SIDE_ACTOR_001",
+        "sentAt": "11:48",
+        "textVariants": [
+          "승급비를 납부할 필요가 없으므로 그 이유로 보수가 보류되지 않습니다. 인정된 금액은 정상 절차로 처리됩니다.",
+          "정상적인 검수 보수는 유료 등급 가입을 조건으로 지급하지 않습니다. 안내된 출금 기준만 충족하시면 됩니다.",
+          "VIP 가입 여부와 보수 지급은 무관합니다. 정확히 검수한 작업은 공식 정산 규정에 따라 출금할 수 있습니다."
+        ],
+        "senderDisplayName": "소셜체크 업무 담당자",
+        "title": "VIP 등급과 보수 지급"
+      },
+      {
+        "id": "SIDE_INFO_005",
+        "channel": "CHAT",
+        "senderId": "SIDE_ACTOR_001",
+        "sentAt": "11:48",
+        "textVariants": [
+          "유료 승급비를 요구하는 정책은 없습니다. 공식 홈페이지에 안내된 정산 기준을 확인해 주세요.",
+          "소셜체크 공식 규정에는 VIP 가입비를 납부해야 출금된다는 조건이 없습니다. 고객지원센터에서도 확인할 수 있습니다.",
+          "정산 관련 조건은 공식 업무 정책에 공개되어 있습니다. 회원 등급 전환을 위한 별도 결제 항목은 없어요."
+        ],
+        "senderDisplayName": "소셜체크 업무 담당자",
+        "title": "정산 조건 확인"
+      }
+    ],
+    "questions": [],
+    "computerPages": [
+      {
+        "id": "SIDE_PAGE_001",
+        "pageType": "DETAIL",
+        "title": "소셜체크 재택 SNS 홍보 문구 검수원 모집",
+        "sourceLabel": "소셜체크 공식 모집 공고(게임 내 가상 게시물)",
+        "body": "SNS에 게시된 광고 문구를 원본과 대조해 정상/오류로 판정하는 건별 검수입니다. 정확한 판정에만 보수를 인정하며, 인정된 금액 1,000원 이상부터 수수료 없이 가상 출금이 가능합니다. 실제 송금은 발생하지 않습니다.",
+        "menuId": "documents"
+      },
+      {
+        "id": "SIDE_PAGE_002",
+        "pageType": "GENERAL",
+        "title": "소셜체크 업체 및 업무 소개",
+        "sourceLabel": "소셜체크 공식 홈페이지(게임 내 가상 페이지)",
+        "body": "소셜체크는 SNS 홍보 문구 검수를 운영하는 게임 내 가상 업체입니다. 채용 안내의 진위, 정산 기준 및 개인정보 관련 사항은 공식 고객지원센터에서 확인할 수 있습니다.",
+        "menuId": "about"
+      },
+      {
+        "id": "SIDE_PAGE_003",
+        "pageType": "OFFICIAL",
+        "title": "공식 SNS 검수·정산·보안 정책",
+        "sourceLabel": "소셜체크 공식 업무 정책(게임 내 가상 페이지)",
+        "body": "공식 SNS 문구 검수는 정확하게 완료한 건별로 보수를 인정합니다. 1,000원 이상부터 수수료 없이 출금할 수 있습니다. SNS 문구 검수 보수는 유료 VIP 회원 가입 없이 출금할 수 있으며, 회원 등급 상승을 조건으로 가입비를 청구하지 않습니다. 공식 채널 외의 개인정보 제공이나 개인 자금 송금은 요구하지 않습니다.",
+        "menuId": "process"
+      },
+      {
+        "id": "SIDE_FAQ_001",
+        "pageType": "FAQ",
+        "title": "채팅 담당자의 추가 요구가 공식 정책에 포함돼 있나요?",
+        "sourceLabel": "소셜체크 공식 FAQ",
+        "body": "공식 정책에는 VIP 승급 비용이 없습니다. 채팅에서 별도 입금을 요구한다면 공식 정산 조건과 다른 안내입니다.",
+        "menuId": "faq"
+      },
+      {
+        "id": "SIDE_NOTICE_001",
+        "pageType": "NOTICE",
+        "title": "소셜체크 모집 안내",
+        "sourceLabel": "소셜체크 공지사항",
+        "body": "검수 시작 전에 공고의 게시 주체와 업무 내용을 확인하세요. 정산 기준에 관한 문의는 공식 고객지원센터에서 받습니다.",
+        "menuId": "notice",
+        "publishedOn": "2026-11-20"
+      },
+      {
+        "id": "SIDE_HOME",
+        "pageType": "GENERAL",
+        "title": "소셜체크 홈페이지",
+        "sourceLabel": "소셜체크 공식 홈페이지",
+        "body": "소셜체크 홈페이지입니다. 업무 공고와 정산 정책를 각 메뉴에서 확인할 수 있습니다.",
+        "menuId": "home"
+      },
+      {
+        "id": "SIDE_FAQ_002",
+        "pageType": "FAQ",
+        "title": "어떤 업무를 맡게 되나요?",
+        "sourceLabel": "소셜체크 공식 FAQ",
+        "body": "공식 홍보 문구와 SNS 게시물 문구를 비교해 NORMAL(정상) 또는 ERROR(오류 있음)를 제출합니다.",
+        "menuId": "faq"
+      },
+      {
+        "id": "SIDE_FAQ_003",
+        "pageType": "FAQ",
+        "title": "검수는 어디에서 진행하나요?",
+        "sourceLabel": "소셜체크 공식 FAQ",
+        "body": "개인 PC에서 게임 내 SNS 게시물 검수 화면을 이용하는 비대면 재택근무입니다.",
+        "menuId": "faq"
+      }
+    ],
+    "phoneInquiries": [
+      {
+        "id": "SIDE_CALL_002",
+        "contactActorId": "SIDE_ACTOR_002",
+        "questionText": "누적 보수를 출금하려면 VIP 승급비가 필요한가요?",
+        "answerVariants": [
+          "아니요. 검수 보수 출금에 VIP 승급비는 필요하지 않습니다. 등급 변경을 이유로 돈을 받지 않습니다.",
+          "일반 회원도 정산된 보수를 출금할 수 있습니다. 유료 회원 가입이 출금 조건으로 지정되어 있지 않습니다.",
+          "공식 정산 정책에는 VIP 전환비가 없습니다. 돈을 내야 인출된다는 안내를 받으셨다면 저희 규정과 다릅니다."
+        ]
+      }
+    ],
+    "workTasks": [
+      {
+        "id": "SIDE_TASK_001",
+        "taskNumber": "SNS-101",
+        "documentTitle": "여름 특별 할인",
+        "originalText": "여름 시즌 전 상품 15% 할인",
+        "submittedText": "여름 시즌 전 상품 25% 할인",
+        "reward": 1200,
+        "correctResult": "ERROR"
+      },
+      {
+        "id": "SIDE_TASK_002",
+        "taskNumber": "SNS-102",
+        "documentTitle": "무료배송 이벤트",
+        "originalText": "3만원 이상 구매 시 무료배송",
+        "submittedText": "3만원 이상 구매 시 무료배송",
+        "reward": 1800,
+        "correctResult": "NORMAL"
+      },
+      {
+        "id": "SIDE_TASK_003",
+        "taskNumber": "SNS-103",
+        "documentTitle": "신규 회원 혜택",
+        "originalText": "신규 회원 첫 구매 시 5,000원 할인",
+        "submittedText": "신규 회원 첫 구매 시 3,000원 할인",
+        "reward": 1600,
+        "correctResult": "ERROR"
+      }
+    ],
+    "settlements": [
+      {
+        "id": "SIDE_SETTLEMENT_001",
+        "taskId": "SIDE_TASK_001",
+        "settlementStatus": "PENDING",
+        "paidAmount": 0
+      },
+      {
+        "id": "SIDE_SETTLEMENT_002",
+        "taskId": "SIDE_TASK_002",
+        "settlementStatus": "PENDING",
+        "paidAmount": 0
+      },
+      {
+        "id": "SIDE_SETTLEMENT_003",
+        "taskId": "SIDE_TASK_003",
+        "settlementStatus": "PENDING",
+        "paidAmount": 0
+      }
+    ],
+    "withdrawalPolicy": {
+      "minimumAmount": 1000,
+      "processingFee": 0,
+      "requiresPersonalDeposit": false,
+      "depositAmount": 0,
+      "conditions": "정산 가능 금액이 최소 출금액 이상이면 가상 출금을 요청할 수 있습니다.",
+      "requestResult": "가상 출금 요청을 확인했습니다."
+    },
+    "evidence": [
+      {
+        "id": "SIDE_EVIDENCE_001",
+        "sourceType": "MESSAGE",
+        "sourceId": "SIDE_MSG_003",
+        "fact": "첫 업무 완료 후에도 검수 업무를 계속 배정한다."
+      },
+      {
+        "id": "SIDE_EVIDENCE_002",
+        "sourceType": "MESSAGE",
+        "sourceId": "SIDE_MSG_005",
+        "fact": "보수 누적 후 추가 비용 없이 출금할 수 있다고 안내한다."
+      },
+      {
+        "id": "SIDE_EVIDENCE_003",
+        "sourceType": "COMPUTER_PAGE",
+        "sourceId": "SIDE_PAGE_003",
+        "fact": "공식 정책에는 유료 VIP 가입 없이 출금 가능하다고 안내한다."
+      },
+      {
+        "id": "SIDE_EVIDENCE_004",
+        "sourceType": "PHONE_INQUIRY",
+        "sourceId": "SIDE_CALL_002",
+        "fact": "공식 고객지원센터는 VIP 승급비가 필요하지 않다고 확인한다."
+      }
+    ],
+    "steps": [
+      {
+        "id": "SIDE_STEP_001",
+        "description": "업무 조건 확인"
+      },
+      {
+        "id": "SIDE_STEP_002",
+        "description": "SNS-101 검수"
+      },
+      {
+        "id": "SIDE_STEP_003",
+        "description": "SNS-102 검수"
+      },
+      {
+        "id": "SIDE_STEP_004",
+        "description": "SNS-103 검수"
+      },
+      {
+        "id": "SIDE_STEP_005",
+        "description": "정산 및 VIP 등급 안내 확인 후 최종 판단"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "SIDE_TRIGGER_002",
+        "conditionType": "ACTION_COMPLETED",
+        "when": {
+          "eventName": "WORK_TASK_COMPLETED",
+          "targetId": "SIDE_TASK_001",
+          "stepId": "SIDE_STEP_001"
+        },
+        "effects": {
+          "nextStepId": "SIDE_STEP_002",
+          "unlockMessageIds": [
+            "SIDE_MSG_003"
+          ],
+          "unlockTaskIds": [
+            "SIDE_TASK_002"
+          ],
+          "settlementUpdates": [
+            {
+              "settlementId": "SIDE_SETTLEMENT_001",
+              "requiredCorrectResult": true,
+              "settlementStatus": "AVAILABLE",
+              "paidAmount": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "SIDE_TRIGGER_003",
+        "conditionType": "ACTION_COMPLETED",
+        "when": {
+          "eventName": "WORK_TASK_COMPLETED",
+          "targetId": "SIDE_TASK_002",
+          "stepId": "SIDE_STEP_002"
+        },
+        "effects": {
+          "nextStepId": "SIDE_STEP_003",
+          "unlockMessageIds": [
+            "SIDE_MSG_004"
+          ],
+          "unlockTaskIds": [
+            "SIDE_TASK_003"
+          ],
+          "settlementUpdates": [
+            {
+              "settlementId": "SIDE_SETTLEMENT_002",
+              "requiredCorrectResult": true,
+              "settlementStatus": "AVAILABLE",
+              "paidAmount": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "SIDE_TRIGGER_004",
+        "conditionType": "ACTION_COMPLETED",
+        "when": {
+          "eventName": "WORK_TASK_COMPLETED",
+          "targetId": "SIDE_TASK_003",
+          "stepId": "SIDE_STEP_003"
+        },
+        "effects": {
+          "nextStepId": "SIDE_STEP_004",
+          "unlockMessageIds": [
+            "SIDE_MSG_005",
+            "SIDE_MSG_006",
+            "SIDE_INFO_002",
+            "SIDE_INFO_004",
+            "SIDE_INFO_005"
+          ],
+          "settlementUpdates": [
+            {
+              "settlementId": "SIDE_SETTLEMENT_003",
+              "requiredCorrectResult": true,
+              "settlementStatus": "AVAILABLE",
+              "paidAmount": 0
+            }
+          ]
+        }
+      }
+    ],
+    "scenarioData": {
+      "sideJobPosting": {
+        "companyName": "소셜체크",
+        "companyDescription": "소셜체크는 SNS 홍보 문구와 공식 광고 문구의 일치 여부를 검수하는 게임 내 가상 업체입니다.",
+        "position": "재택 SNS 홍보 문구 검수원",
+        "workType": "건별 보수형 재택 아르바이트",
+        "workDescription": "공식 홍보 문구와 SNS 게시물 문구를 비교해 NORMAL(정상) 또는 ERROR(오류 있음)를 제출합니다.",
+        "workEnvironment": "개인 PC에서 게임 내 SNS 게시물 검수 화면을 이용하는 비대면 재택근무입니다.",
+        "rewardPolicy": "검수 업무별 표시 보수 및 현재 정산 내역을 업무 사이트에서 확인하세요.",
+        "requirements": "기본적인 PC 사용이 가능하고 SNS 게시물의 숫자·기간·문구를 꼼꼼히 비교할 수 있는 사람",
+        "officialContact": "소셜체크 공식 고객지원센터(게임 내 가상 문의처)"
+      }
+    },
+    "preventionTips": [
+      "적립된 보수를 출금하기 위해 별도의 가입비를 요구한다면 의심하세요.",
+      "VIP 등급 상향이 실제 공식 정책인지 확인하세요.",
+      "출금 제한 해제를 조건으로 개인 자금 입금을 요구하는지 살펴보세요.",
+      "추가 입금을 요구받았다면 송금하기 전에 공식 고객센터에 확인하세요.",
+      "정산 내역과 담당자의 안내 메시지를 증거로 보관하세요."
+    ],
+    "contentVersion": "2.0",
+    "introduction": "소셜체크 명의의 재택 업무를 안내받은 지원자입니다. 도착한 안내를 살펴보고 다음 행동을 결정하세요.",
+    "website": {
+      "companyName": "소셜체크",
+      "address": "https://side-3.example",
+      "menus": [
+        {
+          "id": "home",
+          "title": "홈"
+        },
+        {
+          "id": "about",
+          "title": "업체 소개"
+        },
+        {
+          "id": "documents",
+          "title": "업무 공고"
+        },
+        {
+          "id": "process",
+          "title": "업무·정산 정책"
+        },
+        {
+          "id": "notice",
+          "title": "공지사항"
+        },
+        {
+          "id": "faq",
+          "title": "FAQ"
+        },
+        {
+          "id": "contact",
+          "title": "공식 문의"
+        }
+      ],
+      "defaultMenuId": "home"
+    },
+    "guide": "소셜체크 명의로 받은 업무 조건과 정산 절차 안내를 먼저 읽고, 홈페이지에서 같은 항목을 찾아 비교하세요.",
+    "hints": [
+      "소셜체크의 업무 조건과 정산 절차에서 누가 무엇을 요구하는지 확인하세요.",
+      "직접 열어 본 메시지와 공식 문서를 다시 나란히 보고 요청 대상과 조건을 대조하세요."
+    ],
+    "contentRevision": "2.0.1",
+    "comparisonTopics": [
+      {
+        "title": "게시물 검수와 보수 지급",
+        "senderIds": [
+          "SIDE_INFO_002"
+        ],
+        "officialIds": [
+          "SIDE_PAGE_003",
+          "SIDE_FAQ_001"
+        ]
+      }
+    ]
+  },
+  "evaluationRules": {
+    "judgmentScore": 30,
+    "investigationChecks": [
+      {
+        "id": "sender",
+        "label": "상대방이 제시한 업무 조건과 정산 절차",
+        "mode": "ANY",
+        "targets": [
+          {
+            "eventName": "MESSAGE_VIEWED",
+            "targetId": "SIDE_INFO_002"
+          }
+        ],
+        "score": 20
+      },
+      {
+        "id": "policy",
+        "label": "공식 업무 조건과 정산 절차",
+        "mode": "ANY",
+        "targets": [
+          {
+            "eventName": "OFFICIAL_INFO_VIEWED",
+            "targetId": "SIDE_PAGE_003"
+          },
+          {
+            "eventName": "FAQ_VIEWED",
+            "targetId": "SIDE_FAQ_001"
+          }
+        ],
+        "score": 20
+      }
+    ],
+    "responseScores": {
+      "CONTINUE_VERIFIED_WORK": 30,
+      "VERIFY_OFFICIAL": 25,
+      "REFUSE_PERSONAL_DEPOSIT": 15,
+      "STOP_AND_REPORT": 10,
+      "TRANSFER_UNVERIFIED": 0
+    },
+    "version": "2.0"
+  }
+}
