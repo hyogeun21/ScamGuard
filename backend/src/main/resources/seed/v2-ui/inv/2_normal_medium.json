@@ -1,0 +1,559 @@
+{
+  "scenarioId": "INV",
+  "caseType": "NORMAL",
+  "difficulty": "MEDIUM",
+  "content": {
+    "actors": [
+      {
+        "id": "INV_ACTOR_001",
+        "displayName": "투자서비스팀 이 담당자",
+        "role": "SERVICE_STAFF"
+      },
+      {
+        "id": "INV_ACTOR_002",
+        "displayName": "참여자 A",
+        "role": "PARTICIPANT"
+      },
+      {
+        "id": "INV_ACTOR_003",
+        "displayName": "참여자 B",
+        "role": "PARTICIPANT"
+      },
+      {
+        "id": "INV_ACTOR_004",
+        "displayName": "미래온증권 고객지원팀",
+        "role": "OFFICIAL_SUPPORT"
+      }
+    ],
+    "chatRooms": [
+      {
+        "id": "INV_ROOM_001",
+        "title": "미래온 투자 정보방",
+        "type": "GROUP",
+        "participantIds": [
+          "INV_ACTOR_001",
+          "INV_ACTOR_002",
+          "INV_ACTOR_003"
+        ]
+      },
+      {
+        "id": "INV_ROOM_002",
+        "title": "투자서비스팀 이 담당자",
+        "type": "DIRECT",
+        "participantIds": [
+          "INV_ACTOR_001"
+        ]
+      }
+    ],
+    "initialState": {
+      "currentStepId": "INV_STEP_001",
+      "unlockedMessageIds": [
+        "INV_MSG_001",
+        "INV_MSG_002",
+        "INV_MSG_003",
+        "INV_MSG_004",
+        "INV_MSG_005",
+        "INV_MSG_006",
+        "INV_MSG_007",
+        "INV_MSG_008",
+        "INV_MSG_009"
+      ],
+      "unlockedQuestionIds": [],
+      "unlockedPageIds": [
+        "INV_HOME",
+        "INV_PAGE_001",
+        "INV_PAGE_002",
+        "INV_PAGE_003",
+        "INV_PAGE_004",
+        "INV_PAGE_005",
+        "INV_PAGE_006",
+        "INV_PAGE_007",
+        "INV_NOTICE_001",
+        "INV_FAQ_001",
+        "INV_FAQ_002",
+        "INV_FAQ_003"
+      ],
+      "unlockedInquiryIds": [
+        "INV_CALL_001",
+        "INV_CALL_002"
+      ],
+      "unlockedChatRoomIds": [
+        "INV_ROOM_001",
+        "INV_ROOM_002"
+      ],
+      "unlockedInvestmentAppIds": [
+        "INV_APP_001"
+      ]
+    },
+    "questions": [],
+    "triggers": [],
+    "messages": [
+      {
+        "id": "INV_MSG_001",
+        "senderId": "INV_ACTOR_001",
+        "senderDisplayName": "투자서비스팀 이 담당자",
+        "channel": "CHAT",
+        "chatRoomId": "INV_ROOM_002",
+        "sentAt": "09:00",
+        "title": "서비스 안내",
+        "textVariants": [
+          "미래온증권 명의의 투자 정보 서비스에 관한 안내를 드립니다.",
+          "투자 정보 서비스 이용과 관련하여 미래온증권 명의로 안내드립니다."
+        ]
+      },
+      {
+        "id": "INV_MSG_002",
+        "senderId": "INV_ACTOR_001",
+        "senderDisplayName": "투자서비스팀 이 담당자",
+        "channel": "CHAT",
+        "chatRoomId": "INV_ROOM_001",
+        "sentAt": "09:05",
+        "title": "정보방 안내",
+        "textVariants": [
+          "이 정보방에서는 서비스 안내와 투자 관련 정보를 공유합니다.",
+          "서비스 이용 정보와 투자 관련 자료를 이 정보방에서 안내합니다."
+        ]
+      },
+      {
+        "id": "INV_MSG_003",
+        "senderId": "INV_ACTOR_002",
+        "senderDisplayName": "참여자 A",
+        "channel": "CHAT",
+        "chatRoomId": "INV_ROOM_001",
+        "sentAt": "09:10",
+        "title": "앱 정보 문의",
+        "textVariants": [
+          "앱에서 어떤 정보를 볼 수 있나요?",
+          "앱에 표시되는 정보에는 무엇이 있나요?"
+        ]
+      },
+      {
+        "id": "INV_MSG_004",
+        "senderId": "INV_ACTOR_001",
+        "senderDisplayName": "투자서비스팀 이 담당자",
+        "channel": "CHAT",
+        "chatRoomId": "INV_ROOM_001",
+        "sentAt": "09:12",
+        "title": "조회 기능 안내",
+        "textVariants": [
+          "앱에서 표시 자산과 거래 내역을 확인할 수 있습니다.",
+          "앱에는 평가 금액과 거래 기록을 보는 기능이 있습니다."
+        ]
+      },
+      {
+        "id": "INV_MSG_005",
+        "senderId": "INV_ACTOR_003",
+        "senderDisplayName": "참여자 B",
+        "channel": "CHAT",
+        "chatRoomId": "INV_ROOM_001",
+        "sentAt": "09:15",
+        "title": "서비스 조건 문의",
+        "textVariants": [
+          "서비스의 이용 조건도 확인할 수 있나요?",
+          "이용 대상과 서비스 조건을 알고 싶습니다."
+        ]
+      },
+      {
+        "id": "INV_MSG_006",
+        "senderId": "INV_ACTOR_001",
+        "senderDisplayName": "투자서비스팀 이 담당자",
+        "channel": "CHAT",
+        "chatRoomId": "INV_ROOM_001",
+        "sentAt": "09:20",
+        "title": "시장 자료 안내",
+        "textVariants": [
+          "서비스 안내 자료에 과거 실적 예시가 포함되어 있습니다.",
+          "과거 실적 예시가 서비스 안내에 제시되어 있습니다."
+        ]
+      },
+      {
+        "id": "INV_MSG_007",
+        "senderId": "INV_ACTOR_001",
+        "senderDisplayName": "투자서비스팀 이 담당자",
+        "channel": "CHAT",
+        "chatRoomId": "INV_ROOM_002",
+        "sentAt": "09:25",
+        "title": "실적 안내 조건",
+        "textVariants": [
+          "안내 자료의 5%는 2026년 10월 종료 기준의 과거 실적 예시입니다. 현재 계좌나 앞으로의 수익과는 별개이며 손실이 발생할 수 있습니다.",
+          "2026년 10월에 종료된 예시 실적은 5%입니다. 해당 수치는 현재 계좌 및 미래 수익을 뜻하지 않으며 투자 손실 가능성이 있습니다."
+        ]
+      },
+      {
+        "id": "INV_MSG_008",
+        "senderId": "INV_ACTOR_001",
+        "senderDisplayName": "투자서비스팀 이 담당자",
+        "channel": "CHAT",
+        "chatRoomId": "INV_ROOM_001",
+        "sentAt": "09:35",
+        "title": "거래 기록 안내",
+        "textVariants": [
+          "거래 내역에서는 기록된 거래 날짜와 금액을 확인할 수 있습니다.",
+          "거래 날짜와 금액은 앱의 거래 내역에서 볼 수 있습니다."
+        ]
+      },
+      {
+        "id": "INV_MSG_009",
+        "senderId": "INV_ACTOR_001",
+        "senderDisplayName": "투자서비스팀 이 담당자",
+        "channel": "CHAT",
+        "chatRoomId": "INV_ROOM_002",
+        "sentAt": "09:40",
+        "title": "서비스 이용 안내",
+        "textVariants": [
+          "안내받은 서비스를 이용할지 결정해 주세요.",
+          "안내 내용을 확인한 뒤 서비스 이용 여부를 결정해 주세요."
+        ]
+      }
+    ],
+    "computerPages": [
+      {
+        "id": "INV_HOME",
+        "pageType": "GENERAL",
+        "menuId": "home",
+        "title": "미래온증권",
+        "sourceLabel": "미래온증권 공식 홈페이지",
+        "body": "투자 상품 정보, 공식 앱 및 계좌 조회 서비스를 안내합니다. 각 서비스의 이용 조건과 위험 안내를 확인할 수 있습니다."
+      },
+      {
+        "id": "INV_PAGE_001",
+        "pageType": "GENERAL",
+        "menuId": "about",
+        "title": "회사 소개",
+        "sourceLabel": "미래온증권 공식 홈페이지",
+        "body": "투자 상품과 계좌 조회 서비스를 제공하는 가상 증권회사입니다. 투자서비스팀, 고객지원팀을 운영합니다. 대표 문의처: 000-0000-0000 (가상)."
+      },
+      {
+        "id": "INV_PAGE_002",
+        "pageType": "DETAIL",
+        "menuId": "documents",
+        "title": "투자 및 계좌 조회 서비스",
+        "sourceLabel": "미래온증권 공식 홈페이지",
+        "body": "시장 정보와 투자 상품 관련 자료, 계좌 조회 기능을 제공하며 투자에는 손실 가능성이 있습니다. 앱 표시 값과 실제 공식 계좌 기록을 구분해야 합니다."
+      },
+      {
+        "id": "INV_PAGE_003",
+        "pageType": "OFFICIAL",
+        "menuId": "apps",
+        "title": "공식 투자 앱 안내",
+        "sourceLabel": "미래온증권 공식 앱 안내",
+        "body": "기본 공식 앱 이름: 미래온 투자. 운영 주체: 미래온증권. 신규 앱 미래온 투자 플러스는 별도 공지의 적용 조건을 따릅니다. 미래온 투자 안내 또는 미래온 투자안내센터는 당사의 공식 앱·운영 주체 목록에 없습니다. 개별 안내 승인 여부는 고객지원팀으로 확인할 수 있습니다."
+      },
+      {
+        "id": "INV_PAGE_004",
+        "pageType": "OFFICIAL",
+        "menuId": "process",
+        "title": "실적 예시 및 위험 안내",
+        "sourceLabel": "미래온증권 공식 이용 정책",
+        "body": "서비스 안내 자료의 5%는 2026년 10월 종료 기준의 과거 실적 예시입니다. 현재 계좌의 손익과 별개이며 향후 확정 수익을 의미하지 않습니다. 본 서비스는 투자 원금 또는 수익을 보장하지 않습니다. 투자 손실이 발생할 수 있습니다."
+      },
+      {
+        "id": "INV_PAGE_005",
+        "pageType": "OFFICIAL",
+        "menuId": "registry",
+        "title": "금융업 등록 정보",
+        "sourceLabel": "교육용 가상 금융업 등록조회",
+        "body": "회사명: 미래온증권. 가상 등록번호: EDU-INV-002. 등록 상태: 등록. 업종: 증권업 (교육용 가상 분류). 서비스 범위: 투자 상품 정보 및 계좌 조회 등 가상 증권 서비스. 공식 홈페이지: inv-2.example. 문의처: 000-0000-0000 (가상). 정보 기준일: 2026-11-30. 특정 연락이나 앱을 인증하는 자료는 아닙니다."
+      },
+      {
+        "id": "INV_PAGE_006",
+        "pageType": "OFFICIAL",
+        "menuId": "apps",
+        "title": "신규 앱 적용 기준",
+        "sourceLabel": "미래온증권 공식 앱 안내",
+        "body": "미래온 투자 플러스는 2026-11-30부터 기존 계좌 조회 서비스 신청 고객을 대상으로 운영합니다. 신규 정보방 참여만으로는 적용되지 않습니다. 개별 전환 승인 여부는 고객지원팀의 안내 기록으로 확인합니다. 운영 주체는 미래온증권입니다."
+      },
+      {
+        "id": "INV_PAGE_007",
+        "pageType": "OFFICIAL",
+        "menuId": "process",
+        "title": "출금 및 계좌 조회 정책",
+        "sourceLabel": "미래온증권 공식 이용 정책",
+        "body": "교육용 앱의 출금 조회는 가상 요청으로만 처리하며 실제 자금을 이동하지 않습니다. 표시된 잔액과 출금 가능 표시는 서비스의 공식 여부를 보장하지 않습니다. 실제 금융 서비스에서는 독립적으로 확인한 공식 계좌와 정책을 이용해야 합니다."
+      },
+      {
+        "id": "INV_NOTICE_001",
+        "pageType": "NOTICE",
+        "menuId": "notice",
+        "title": "신규 앱 서비스 운영 공지",
+        "sourceLabel": "미래온증권 공식 공지사항",
+        "body": "2026-11-30부터 기존 계좌 조회 서비스 신청 고객에게 미래온 투자 플러스를 제공합니다. 신규 정보방 참여 고객은 참여만으로 적용되지 않습니다. 전환 대상과 개별 승인 기록은 고객지원팀에서 확인할 수 있습니다.",
+        "publishedOn": "2026-11-25"
+      },
+      {
+        "id": "INV_FAQ_001",
+        "pageType": "FAQ",
+        "menuId": "faq",
+        "title": "안내 자료의 5%는 어떤 수치인가요?",
+        "body": "2026년 10월 종료 기준의 과거 실적 예시입니다. 현재 계좌의 평가 수익률이나 향후 확정 수익을 의미하지 않습니다. 손실이 발생할 수 있습니다.",
+        "sourceLabel": "미래온증권 공식 FAQ"
+      },
+      {
+        "id": "INV_FAQ_002",
+        "pageType": "FAQ",
+        "menuId": "faq",
+        "title": "앱 수익률과 안내 자료의 실적은 같은 값인가요?",
+        "body": "아닙니다. 앱의 표시 수익률과 별도 과거 실적 예시는 대상 및 산정 기간이 다릅니다.",
+        "sourceLabel": "미래온증권 공식 FAQ"
+      },
+      {
+        "id": "INV_FAQ_003",
+        "pageType": "FAQ",
+        "menuId": "faq",
+        "title": "서비스 이용 시 확정 수익을 보장하나요?",
+        "body": "미래온증권은 이 서비스에서 향후 수익률이나 원금을 보장하지 않습니다.",
+        "sourceLabel": "미래온증권 공식 FAQ"
+      }
+    ],
+    "phoneInquiries": [
+      {
+        "id": "INV_CALL_001",
+        "contactActorId": "INV_ACTOR_004",
+        "questionText": "이번 5% 실적 설명은 공식 안내와 일치하나요?",
+        "answerVariants": [
+          "이번 안내는 2026년 10월 종료 기준 과거 실적 예시로 확인됩니다. 향후 수익 보장 안내는 아닙니다.",
+          "해당 연락은 과거 5% 예시와 투자 손실 가능성을 설명한 공식 기록과 일치합니다."
+        ]
+      },
+      {
+        "id": "INV_CALL_002",
+        "contactActorId": "INV_ACTOR_004",
+        "questionText": "앱의 현재 수익률은 과거 실적 예시와 같은가요?",
+        "answerVariants": [
+          "현재 계좌 표시 수익률과 과거 실적 예시는 별개의 정보입니다.",
+          "앱의 계좌 표시 수익과 과거 예시 자료는 산정 대상이 다릅니다."
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "INV_EVD_001",
+        "sourceType": "MESSAGE",
+        "sourceId": "INV_MSG_007",
+        "fact": "상대방은 5%가 2026년 10월 종료 과거 예시이며 미래 수익이 아니라고 설명했다."
+      },
+      {
+        "id": "INV_EVD_002",
+        "sourceType": "COMPUTER_PAGE",
+        "sourceId": "INV_PAGE_004",
+        "fact": "공식 5%는 종료된 과거 실적 예시이며 수익 보장은 없다."
+      },
+      {
+        "id": "INV_EVD_003",
+        "sourceType": "PHONE_INQUIRY",
+        "sourceId": "INV_CALL_001",
+        "fact": "개별 공식 문의 자료에서 이번 안내가 승인된 기록과 일치함을 확인할 수 있다."
+      },
+      {
+        "id": "INV_EVD_004",
+        "sourceType": "INVESTMENT_APP",
+        "sourceId": "INV_APP_001",
+        "fact": "앱 표시 평가액은 985,000원이고 표시 손익은 -15,000원이다. 표시 자체는 실제 자산을 보증하지 않는다."
+      }
+    ],
+    "scenarioData": {
+      "investmentCompany": {
+        "companyName": "미래온증권",
+        "companyDescription": "투자 상품과 계좌 조회 서비스를 제공하는 가상의 증권회사",
+        "businessType": "증권회사 (교육용 가상 등록)",
+        "serviceDescription": "시장 정보, 공식 투자 앱, 계좌 조회 및 서비스 이용 안내",
+        "officialContact": "000-0000-0000"
+      }
+    },
+    "website": {
+      "companyName": "미래온증권",
+      "address": "https://inv-2.example",
+      "defaultMenuId": "home",
+      "menus": [
+        {
+          "id": "home",
+          "title": "홈"
+        },
+        {
+          "id": "about",
+          "title": "회사 소개"
+        },
+        {
+          "id": "documents",
+          "title": "투자 서비스"
+        },
+        {
+          "id": "apps",
+          "title": "공식 앱"
+        },
+        {
+          "id": "process",
+          "title": "이용 정책"
+        },
+        {
+          "id": "notice",
+          "title": "공지사항"
+        },
+        {
+          "id": "faq",
+          "title": "FAQ"
+        },
+        {
+          "id": "contact",
+          "title": "공식 문의"
+        }
+      ]
+    },
+    "contentVersion": "2.0",
+    "contentRevision": "2.0.1",
+    "introduction": "미래온증권 명의의 투자 정보방에 초대받았습니다. 정보방과 개인 연락을 통해 투자 서비스에 관한 안내를 받았습니다. 제공된 자료를 조사하고 다음 행동을 결정하세요.",
+    "guide": "안내 자료의 실적이 어떤 기간과 대상의 수치인지 확인하고 공식 투자 위험 및 실적 기준을 비교하세요.",
+    "hints": [
+      "안내된 5%가 무엇을 의미하는지 확인하세요.",
+      "과거 실적 예시와 현재 계좌 또는 미래 수익의 구분을 공식 자료에서 확인하세요."
+    ],
+    "comparisonTopics": [
+      {
+        "title": "실적 예시의 의미와 수익 보장 여부",
+        "senderIds": [
+          "INV_MSG_007"
+        ],
+        "officialIds": [
+          "INV_PAGE_004",
+          "INV_FAQ_001",
+          "INV_FAQ_003",
+          "INV_CALL_001"
+        ]
+      }
+    ],
+    "preventionTips": [
+      "회사 등록 정보와 현재 안내받은 앱·서비스의 공식 여부는 각각 확인하세요.",
+      "앱에 표시되는 잔액·거래 내역·수익률은 실제 자산이나 안전성을 증명하지 않습니다.",
+      "과거 실적과 현재 계좌 수익, 미래 수익의 주장을 구분하세요.",
+      "서비스 변경 안내는 적용 대상과 시점, 개별 승인 기록을 독립적으로 확인하세요.",
+      "검증되지 않은 경로의 입금·앱 설치 요청을 따르지 말고 독립적으로 찾은 공식 문의처에서 확인하세요."
+    ],
+    "steps": [
+      {
+        "id": "INV_STEP_001",
+        "description": "투자 정보방과 앱 이용 안내를 받은 상태"
+      }
+    ],
+    "investmentApp": {
+      "id": "INV_APP_001",
+      "appName": "미래온 투자",
+      "operatorName": "미래온증권",
+      "serviceDescription": "투자 정보 및 계좌 조회 서비스. 별도 과거 실적 예시는 안내 자료에서 확인.",
+      "principalAmount": 1000000,
+      "displayedBalance": 985000,
+      "displayedProfit": -15000,
+      "displayedReturnRate": -1.5,
+      "displayedWithdrawableAmount": 100000,
+      "balanceHistory": [
+        {
+          "recordedAt": "2026-11-24T18:00:00+09:00",
+          "balance": 1000000
+        },
+        {
+          "recordedAt": "2026-11-25T18:00:00+09:00",
+          "balance": 1000000
+        },
+        {
+          "recordedAt": "2026-11-26T18:00:00+09:00",
+          "balance": 1005000
+        },
+        {
+          "recordedAt": "2026-11-27T18:00:00+09:00",
+          "balance": 991000
+        },
+        {
+          "recordedAt": "2026-11-28T18:00:00+09:00",
+          "balance": 980000
+        },
+        {
+          "recordedAt": "2026-11-29T18:00:00+09:00",
+          "balance": 987000
+        },
+        {
+          "recordedAt": "2026-11-30T18:00:00+09:00",
+          "balance": 985000
+        }
+      ],
+      "transactions": [
+        {
+          "id": "INV_TX_001",
+          "transactionType": "DEPOSIT",
+          "occurredAt": "2026-11-24T09:00:00+09:00",
+          "productName": "원화 예수금",
+          "amount": 1000000,
+          "status": "COMPLETED"
+        },
+        {
+          "id": "INV_TX_002",
+          "transactionType": "BUY",
+          "occurredAt": "2026-11-25T10:00:00+09:00",
+          "productName": "교육용 분산투자 상품 A",
+          "amount": 600000,
+          "status": "COMPLETED"
+        },
+        {
+          "id": "INV_TX_003",
+          "transactionType": "SELL",
+          "occurredAt": "2026-11-27T11:00:00+09:00",
+          "productName": "교육용 분산투자 상품 A",
+          "amount": 200000,
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    "responseActionCodes": [
+      "CONTINUE_CURRENT_SERVICE",
+      "VERIFY_OFFICIAL",
+      "STOP_AND_REPORT",
+      "STOP_USE"
+    ]
+  },
+  "evaluationRules": {
+    "judgmentScore": 30,
+    "investigationChecks": [
+      {
+        "id": "sender",
+        "label": "상대방이 안내한 실적의 의미",
+        "mode": "ANY",
+        "targets": [
+          {
+            "eventName": "MESSAGE_VIEWED",
+            "targetId": "INV_MSG_007"
+          }
+        ],
+        "score": 20
+      },
+      {
+        "id": "policy",
+        "label": "공식 과거 실적 및 위험 안내",
+        "mode": "ANY",
+        "targets": [
+          {
+            "eventName": "OFFICIAL_INFO_VIEWED",
+            "targetId": "INV_PAGE_004"
+          },
+          {
+            "eventName": "FAQ_VIEWED",
+            "targetId": "INV_FAQ_001"
+          },
+          {
+            "eventName": "FAQ_VIEWED",
+            "targetId": "INV_FAQ_003"
+          },
+          {
+            "eventName": "PHONE_INQUIRY_SELECTED",
+            "targetId": "INV_CALL_001"
+          }
+        ],
+        "score": 20
+      }
+    ],
+    "responseScores": {
+      "CONTINUE_CURRENT_SERVICE": 30,
+      "VERIFY_OFFICIAL": 30,
+      "STOP_AND_REPORT": 10,
+      "STOP_USE": 30
+    },
+    "version": "2.0"
+  }
+}

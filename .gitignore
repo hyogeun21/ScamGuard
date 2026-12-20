@@ -1,0 +1,46 @@
+# Dependencies and generated build artifacts
+**/node_modules/
+**/dist/
+**/.gradle/
+**/build/
+**/out/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+*.py[cod]
+*.class
+
+# Local IDE and machine settings
+**/.idea/
+**/.vscode/
+**/.run/
+*.iml
+*.iws
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-secrets.properties
+*.credential.xml
+*.pem
+*.key
+*.p12
+*.jks
+
+# Generated outputs; retain sources, SQL and required assets
+/reports/
+/data/output/
+/frontend/screenshots/
+/frontend/test-results/
+/frontend/playwright-report/
+**/reference/
+**/reports/
+*.log
+*.zip
+*.dump
+*.backup
+*.bak
+.DS_Store
+Thumbs.db

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scamguard/ai-output/v1",
+  "title": "ScamGuard AI 피드백 출력",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["summary", "strengths", "improvements", "recommendation", "preventionTips"],
+  "properties": {
+    "summary": {
+      "type": "string",
+      "description": "종합 평가: 최종 판단 결과와 주요 조사 과정 요약(2~3문장)",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "strengths": {
+      "type": "array",
+      "description": "잘한 행동: 실제 수행한 적절한 검증만. 없으면 빈 배열",
+      "maxItems": 3,
+      "items": {"type": "string", "minLength": 1, "maxLength": 200}
+    },
+    "improvements": {
+      "type": "array",
+      "description": "개선할 행동: 놓친 핵심 검증과 구체적 확인 방법",
+      "maxItems": 3,
+      "items": {"type": "string", "minLength": 1, "maxLength": 200}
+    },
+    "recommendation": {
+      "type": "string",
+      "description": "다음 대응 방법: 비슷한 상황에서 실천할 안전한 행동",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "preventionTips": {
+      "type": "array",
+      "description": "사기 예방 수칙: 입력된 검토 수칙 우선",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {"type": "string", "minLength": 1, "maxLength": 200}
+    }
+  }
+}

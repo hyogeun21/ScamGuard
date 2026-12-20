@@ -1,0 +1,1177 @@
+@import "../game/fonts.css";
+.sg .preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 4px;
+  color: #c6d6ee;
+  font-size: 0.86rem;
+}
+.sg .companyMark {
+  display: inline-grid;
+  place-items: center;
+  background: #1d4775;
+  color: white;
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: 8px;
+}
+.sg .site footer {
+  color: #52647c;
+  border-color: #c9d6e5;
+  font-size: 0.85rem;
+}
+.sg {
+  --navy: #101939;
+  --panel: #17244c;
+  --edge: #344b80;
+  --light: #adbfdd;
+  --blue: #176ef3;
+  --aqua: #51dcf5;
+  height: 100%;
+  overflow: auto;
+  color: #f2f6ff;
+  background:
+    radial-gradient(ellipse at 90% 5%, #212348, transparent 50%),
+    linear-gradient(130deg, #0b1735, #080e20 75%);
+  font:
+    400 16px/1.6 "Noto Sans KR",
+    sans-serif;
+  color-scheme: dark;
+  padding: clamp(12px, 2.5vw, 44px);
+}
+.sg * {
+  box-sizing: border-box;
+}
+.sg .mast,
+.sg .stage,
+.sg > .alert {
+  max-width: 1350px;
+  margin: auto;
+}
+.sg .mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 14px;
+  margin-bottom: clamp(16px, 3vw, 42px);
+}
+.sg .brand {
+  font-size: 1.35rem;
+  letter-spacing: -0.055em;
+}
+.sg .brand i {
+  font-style: normal;
+  color: #ffb23f;
+  background: #1268eb;
+  border: 2px solid #dceaff;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 31px;
+  border-radius: 5px 5px 50% 50%;
+}
+.sg .brand span {
+  color: #ffb23f;
+}
+.sg .stage {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.sg button,
+.sg input,
+.sg textarea,
+.sg select {
+  font: inherit;
+}
+.sg button {
+  background: #1a2a55;
+  color: inherit;
+  border: 1px solid #475d90;
+  padding: 0.55rem 0.95rem;
+  border-radius: 9px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.sg button:hover:enabled,
+.sg button[aria-pressed="true"] {
+  border-color: var(--aqua);
+  background: #203c68;
+}
+.sg button:focus-visible,
+.sg :focus-visible {
+  outline: 3px solid #ffb44c;
+  outline-offset: 2px;
+}
+.sg button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.sg button.primary {
+  background: var(--blue);
+  border-color: #438cfc;
+  font-weight: 700;
+}
+.sg .primary:hover:enabled {
+  background: #1c59aa;
+}
+.sg .sheet,
+.sg .desk {
+  padding: clamp(16px, 3vw, 44px);
+  background: var(--navy);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+}
+.sg .narrow {
+  max-width: 640px;
+  margin: 4vh auto;
+}
+.sg h1,
+.sg h2,
+.sg h3,
+.sg h4 {
+  line-height: 1.35;
+  margin: 0 0 0.65em;
+}
+.sg h1 {
+  font-size: clamp(1.65rem, 3vw, 2.75rem);
+  letter-spacing: -0.045em;
+}
+.sg h2 {
+  font-size: 1.4rem;
+}
+.sg h3 {
+  font-size: 1.08rem;
+}
+.sg h4 {
+  font-size: 1rem;
+}
+.sg p,
+.sg blockquote,
+.sg li {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sg p {
+  margin: 0.5em 0 1em;
+}
+.sg small,
+.sg footer span {
+  color: var(--light);
+}
+.sg .badge,
+.sg .accent {
+  color: var(--aqua);
+  font-weight: 700;
+}
+.sg .badge {
+  padding-right: 1em;
+}
+.sg .mast button {
+  margin-left: 8px;
+}
+.sg .actions,
+.sg nav,
+.sg footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0.8rem 0;
+}
+.sg footer {
+  justify-content: space-between;
+  border-top: 1px solid var(--edge);
+  padding-top: 1rem;
+}
+.sg .landing {
+  text-align: center;
+  max-width: 1000px;
+  margin: 3vh auto;
+  background: linear-gradient(180deg, #0b1133, #101b3b);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  overflow: hidden;
+  padding-bottom: clamp(24px, 5vw, 70px);
+}
+.sg .landingLogo {
+  aspect-ratio: 4.1;
+  background: url("/assets/main-bg.png") center 23% / 100% auto no-repeat;
+  margin-bottom: 2rem;
+}
+.sg .landing h1 {
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+}
+.sg .landing .actions {
+  justify-content: center;
+}
+.sg .landing p {
+  color: var(--light);
+  padding: 0 12px;
+}
+.sg .tiles,
+.sg .compare,
+.sg .inbox {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.sg .tiles {
+  margin: 20px 0;
+}
+.sg .scenarioCard {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+.sg .levels,
+.sg .scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 12px;
+  margin: 1rem 0;
+}
+.sg .levels button {
+  padding: 22px;
+  text-align: left;
+}
+.sg .levels strong,
+.sg .scores strong {
+  font-size: 1.45em;
+  display: block;
+}
+.sg label {
+  display: grid;
+  gap: 5px;
+  margin: 0.7rem 0;
+}
+.sg input,
+.sg textarea,
+.sg select {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: #0b1530;
+  color: inherit;
+  padding: 9px 12px;
+  max-width: 100%;
+  min-width: 0;
+}
+.sg textarea {
+  resize: vertical;
+}
+.sg fieldset:not(.stage) {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  min-width: 0;
+}
+.sg .radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 1rem;
+}
+.sg article,
+.sg .support {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: clamp(12px, 1.5vw, 22px);
+  margin: 10px 0;
+  min-width: 0;
+}
+.sg .support strong,
+.sg .deskHead small {
+  color: var(--aqua);
+}
+.sg .support button {
+  margin: 5px;
+}
+.sg summary {
+  cursor: pointer;
+}
+.sg .tools {
+  display: grid;
+  grid-template-columns: minmax(110px, 160px) minmax(0, 1fr);
+  gap: 18px;
+  margin: 18px 0;
+}
+.sg .tools > nav,
+.sg .directory {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  align-self: start;
+  gap: 8px;
+}
+.sg .tools > nav {
+  margin: 0;
+}
+.sg .toolBody {
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: clamp(12px, 2vw, 26px);
+  min-width: 0;
+}
+.sg .inbox {
+  grid-template-columns: minmax(140px, 1fr) minmax(0, 2.4fr);
+}
+.sg .directory {
+  max-height: 55vh;
+  overflow: auto;
+  padding: 4px;
+}
+.sg .directory button {
+  text-align: left;
+}
+.sg .directory strong {
+  display: block;
+}
+.sg .messageBody {
+  align-self: start;
+  margin: 0;
+  min-height: 9rem;
+}
+.sg .browser {
+  border-radius: 12px;
+  overflow: hidden;
+}
+.sg .address {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: #283858;
+  padding: 10px 16px;
+  font-size: 0.84rem;
+}
+.sg .address span {
+  overflow-wrap: anywhere;
+}
+.sg .site {
+  color-scheme: light;
+  background: #f4f7fb;
+  color: #172c49;
+  padding: clamp(14px, 2vw, 30px);
+  min-height: 280px;
+}
+.sg .site small {
+  color: #4d6480;
+}
+.sg .site nav {
+  border-bottom: 1px solid #b9c9db;
+  padding-bottom: 14px;
+}
+.sg .site button,
+.sg .site input {
+  color: #184363;
+  background: white;
+  border-color: #b2c4d9;
+}
+.sg .site button:hover,
+.sg .site button[aria-pressed="true"] {
+  color: #103762;
+  background: #d6e9ff;
+  border-color: #3679b5;
+}
+.sg .site article {
+  background: white;
+  border-color: #c1cede;
+}
+.sg .publications {
+  display: grid;
+  gap: 6px;
+}
+.sg .publications button {
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+}
+.sg .work article {
+  overflow-wrap: anywhere;
+}
+.sg .work .compare article p {
+  max-height: 38vh;
+  overflow: auto;
+}
+.sg .alert {
+  border-left: 4px solid #ffb44c;
+  background: #352c29;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+.sg dialog {
+  width: min(460px, 90vw);
+  background: var(--navy);
+  color: inherit;
+  border: 1px solid var(--aqua);
+  border-radius: 14px;
+  padding: 26px;
+}
+.sg dialog::backdrop {
+  background: #030916bc;
+}
+.sg .compare {
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .sg .tools {
+    grid-template-columns: 1fr;
+  }
+  .sg .tools > nav {
+    flex-direction: row;
+  }
+  .sg .inbox,
+  .sg .compare {
+    grid-template-columns: 1fr;
+  }
+  .sg .directory {
+    max-height: 190px;
+  }
+  .sg .mast {
+    flex-wrap: wrap;
+  }
+  .sg .levels {
+    grid-template-columns: 1fr;
+  }
+  .sg .tiles {
+    gap: 8px;
+  }
+  .sg .landingLogo {
+    margin-bottom: 1rem;
+  }
+}
+.sg .uiIcon {
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.22em;
+  flex: none;
+}
+.sg button {
+  min-height: 42px;
+}
+.sg .split {
+  justify-content: space-between;
+  margin-top: 1.3rem;
+}
+.sg .wide,
+.sg .authSheet form > .primary {
+  width: 100%;
+}
+.sg .landing {
+  padding-bottom: clamp(16px, 2.4vw, 32px);
+}
+.sg .landingLogo {
+  background-image: linear-gradient(to top, #0d1536, transparent 18%), url("/assets/main-bg.png");
+  margin-bottom: 1.4rem;
+}
+.sg .landing .actions button {
+  min-width: min(180px, 90%);
+  min-height: 52px;
+  font-size: 1.08rem;
+}
+.sg .authSheet {
+  max-width: 470px;
+  margin: 2vh auto;
+  padding: clamp(20px, 3vw, 36px);
+}
+.sg .authSheet header {
+  text-align: center;
+}
+.sg .authSheet header h1 {
+  margin: 14px 0 4px;
+}
+.sg .authSheet header p,
+.sg .scenarioCard p {
+  color: var(--light);
+}
+.sg .authField {
+  margin: 16px 0;
+}
+.sg .authField label {
+  margin: 0 0 5px;
+}
+.sg .entry {
+  position: relative;
+}
+.sg .entry input {
+  width: 100%;
+  height: 46px;
+}
+.sg .entry:has(button) input {
+  padding-right: 48px;
+}
+.sg .entry button {
+  position: absolute;
+  inset: 2px 2px 2px auto;
+  border: 0;
+  background: transparent;
+}
+.sg .authField [role="alert"] {
+  color: #ffc681;
+  margin: 0.3em 0;
+}
+.sg .authLinks {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--edge);
+  margin-top: 20px;
+}
+.sg .authLinks button {
+  background: transparent;
+  border: 0;
+  color: #accdff;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.sg .scenarioCard {
+  background: #141c45;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: clamp(14px, 2.2vw, 30px);
+  text-align: left;
+  min-height: 142px;
+}
+.sg .scenarioCard:disabled {
+  opacity: 0.83;
+}
+.sg .scenarioCard strong {
+  font-size: 1.35rem;
+}
+.sg .scenarioCard p {
+  margin: 0.25em 0;
+  font-size: 0.97rem;
+  word-break: keep-all;
+}
+.sg .scenarioIcon {
+  width: 76px;
+  height: 76px;
+  flex: none;
+  background-size: 400px 164px;
+  background-position: -24px -41px;
+  border-radius: 12px;
+}
+.sg .levels button {
+  position: relative;
+}
+.sg .levels button > .uiIcon {
+  font-size: 1.7rem;
+  color: var(--aqua);
+  margin-bottom: 0.6em;
+}
+.sg .levels button small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: #c1efff;
+}
+.sg .levels button p {
+  margin-bottom: 0;
+}
+.sg .objective {
+  border-left: 3px solid var(--aqua);
+  background: var(--panel);
+  padding: 14px 18px;
+  margin: 1rem 0;
+}
+.sg .objective h2,
+.sg .objective p {
+  margin: 0;
+}
+.sg .introText,
+.sg .feedback {
+  line-height: 1.85;
+}
+.sg .desk {
+  padding: clamp(14px, 2vw, 26px);
+}
+.sg .deskHead h1 {
+  font-size: 1.6rem;
+  margin: 0 0 0.2em;
+}
+.sg .deskHead summary,
+.sg .support summary {
+  font-weight: 650;
+}
+.sg .support {
+  border: 0;
+  border-left: 3px solid #548ee8;
+  border-radius: 4px;
+  background: #152248;
+  padding: 10px 16px;
+}
+.sg .tools {
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin: 12px 0;
+}
+.sg .tools > nav {
+  flex-direction: row;
+  gap: 5px;
+}
+.sg .tools > nav button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sg .toolBody {
+  padding: clamp(12px, 1.6vw, 20px);
+  background: #101b38;
+}
+.sg .toolBody h2 {
+  margin: 0 0 10px;
+}
+.sg .toolBody h2 small {
+  font-size: 0.9rem;
+}
+.sg .directory .preview {
+  display: -webkit-box;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: #ecf2ff;
+}
+.sg .directory button {
+  padding: 10px 13px;
+}
+.sg .directory button[aria-pressed="true"] {
+  box-shadow: inset 3px 0 var(--aqua);
+}
+.sg .messageBody {
+  max-height: 52vh;
+  overflow: auto;
+}
+.sg .messageBubble {
+  padding: 16px;
+  background: #223660;
+  border-radius: 0 14px 14px 14px;
+  line-height: 1.85;
+}
+.sg .comparisonText {
+  max-height: 15em;
+  overflow: auto;
+}
+.sg .support .compare article {
+  border: 0;
+  margin: 4px 0;
+  background: #0f1a38;
+}
+.sg .site nav {
+  gap: 4px;
+}
+.sg .site nav button {
+  border-radius: 5px;
+  border: 0;
+}
+.sg .site nav button[aria-pressed="true"] {
+  box-shadow: inset 0 -3px #206db5;
+}
+.sg .siteHome {
+  padding: clamp(14px, 3vw, 38px);
+  border-left: 4px solid #3274af;
+  background: #e9f0f6;
+}
+.sg .siteHome h3 {
+  font-size: 1.65rem;
+  margin: 4px 0;
+}
+.sg .siteHome p {
+  margin-bottom: 0;
+}
+.sg .publications button {
+  width: 100%;
+  gap: 10px;
+}
+.sg .site .document {
+  border: 0;
+  border-left: 3px solid #8badcf;
+  border-radius: 3px;
+}
+.sg .workHead {
+  border-left: 3px solid #92a5f8;
+  padding-left: 12px;
+}
+.sg .work .compare article {
+  background: #101b39;
+  border: 0;
+}
+.sg .tableScroll {
+  max-width: 100%;
+  overflow: auto;
+}
+.sg table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.sg th,
+.sg td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--edge);
+}
+.sg thead th {
+  font-size: 0.85rem;
+  color: var(--light);
+}
+.sg .judgmentChoice,
+.sg .responseChoices .radio {
+  padding: 11px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: #17254a;
+  cursor: pointer;
+}
+.sg .judgmentChoice {
+  width: calc(50% - 8px);
+  margin: 4px;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+.sg .radio:has(:checked) {
+  border-color: var(--aqua);
+  background: #213963;
+}
+.sg input[type="radio"] {
+  accent-color: #4ad5ff;
+}
+.sg .responseChoices {
+  margin: 1rem 0;
+}
+.sg fieldset.responseChoices {
+  padding: 0;
+  border: 0;
+}
+.sg .responseChoices .radio {
+  display: flex;
+  margin: 0.35rem 0;
+}
+.sg .resultScore {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) 2fr;
+  gap: 16px;
+  align-items: stretch;
+}
+.sg .scoreHero {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  border-color: #387aca;
+  background: linear-gradient(145deg, #1f396c, #15244e);
+}
+.sg .scoreHero strong {
+  font-size: clamp(2rem, 5vw, 4rem);
+  color: #ecf7ff;
+}
+.sg .scoreBars article {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+}
+.sg progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  accent-color: #49b9fa;
+  grid-column: 1 / -1;
+}
+.sg .facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 10px 18px;
+}
+.sg .facts dt {
+  color: var(--light);
+}
+.sg .facts dd {
+  margin: 0;
+}
+.sg blockquote,
+.sg .feedbackSummary {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--aqua);
+  background: #11203e;
+}
+.sg .scores .uiIcon {
+  color: var(--aqua);
+  margin-right: 8px;
+}
+.sg .trendChart {
+  display: block;
+  width: min(100%, 680px);
+  margin: 0.5rem 0;
+}
+.sg .trendChart text {
+  fill: var(--light);
+  font-size: 11px;
+}
+.sg .trendChart line {
+  stroke: var(--edge);
+}
+.sg .trendChart polyline {
+  fill: none;
+  stroke: #67d6ff;
+  stroke-width: 2;
+}
+.sg .trendChart circle {
+  fill: #7ce4ff;
+}
+@media (max-width: 760px) {
+  .sg .tiles,
+  .sg .resultScore {
+    grid-template-columns: 1fr;
+  }
+  .sg .scenarioCard {
+    min-height: 104px;
+  }
+  .sg .directory,
+  .sg .messageBody {
+    max-height: none;
+  }
+  .sg .landing .actions {
+    padding: 0 12px;
+  }
+  .sg th,
+  .sg td {
+    padding: 7px 5px;
+  }
+  .sg .historyTable button {
+    padding: 4px;
+  }
+  .sg .siteHome {
+    padding: 14px;
+  }
+  .sg .desk footer {
+    position: static;
+  }
+}
+
+/* Investigation workspace: keep the tools and final action outside the reading pane. */
+.sg .stage:has(.landing),
+.sg .stage:has(.authSheet) {
+  min-height: calc(100dvh - 11rem);
+  display: grid;
+  align-items: center;
+}
+.sg .landing {
+  width: min(100%, 1000px);
+  margin: auto;
+}
+.sg .authSheet {
+  width: min(100%, 32rem);
+  margin: auto;
+}
+.sg .tiles {
+  grid-auto-rows: 1fr;
+}
+.sg .desk,
+.sg .sheet {
+  overflow-wrap: anywhere;
+}
+.sg .tools,
+.sg .toolBody,
+.sg .inbox > * {
+  min-width: 0;
+}
+.sg .directory {
+  gap: 10px;
+}
+.sg .directory button {
+  flex: none;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 12px 14px;
+}
+.sg .directory .preview {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+.sg .messageBody {
+  max-height: none;
+  overflow: visible;
+}
+.sg .messageBubble {
+  white-space: pre-wrap;
+}
+.sg .chatInbox .directory button {
+  border-radius: 2px 14px 14px;
+}
+.sg .avatar {
+  float: left;
+  margin: 0 8px 4px 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #284878;
+  color: #b5e6ff;
+}
+.sg .comparisonGroup {
+  border-top: 1px solid var(--edge);
+  margin-top: 0.7rem;
+  padding: 0.65rem 0;
+}
+.sg .comparisonGroup article {
+  max-height: 22rem;
+  overflow: auto;
+}
+.sg .comparisonGroup .comparisonText {
+  max-height: none;
+}
+.sg .toolBody > .support {
+  margin: 1rem 0 0;
+}
+.sg .toolBody > nav {
+  margin-bottom: 1rem;
+}
+.sg .material {
+  margin-top: 0.85rem;
+}
+.sg .material > header,
+.sg .registry > h2 {
+  padding: 1rem 1.2rem;
+  background: linear-gradient(110deg, #203862, #152345);
+  border-radius: 10px;
+}
+.sg .material > header small,
+.sg .materialDetail header small {
+  color: #9adbea;
+}
+.sg .material header h2,
+.sg .material header h3,
+.sg .material header p {
+  margin: 0.2rem 0;
+}
+.sg .materialChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.8rem 0;
+}
+.sg .materialChoices button {
+  text-align: start;
+}
+.sg .materialFacts,
+.sg .registryFacts,
+.sg .amounts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.7rem;
+}
+.sg .registryFacts p,
+.sg .materialFacts > div {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-top: 1px solid var(--edge);
+}
+.sg .materialFacts dt,
+.sg .materialHint {
+  color: var(--light);
+  font-size: 0.9rem;
+}
+.sg .materialFacts dd {
+  margin: 0.2rem 0 0;
+  font-weight: 650;
+  white-space: pre-line;
+}
+.sg .material.attachment > header {
+  background: transparent;
+  padding: 0;
+}
+.sg .attachment .materialDetail {
+  background: #eff4fb;
+  color: #162644;
+  border-left: 4px solid #5894db;
+}
+.sg .attachment .materialDetail dt,
+.sg .attachment .materialDetail small {
+  color: #385478;
+}
+.sg .assetHistory {
+  margin: 1rem 0 0;
+  padding: 1rem;
+  background: #101d38;
+  border-radius: 10px;
+}
+.sg .assetHistory svg {
+  width: 100%;
+  display: block;
+  max-height: 14rem;
+}
+.sg .assetHistory path {
+  fill: none;
+  stroke: var(--edge);
+}
+.sg .assetHistory polyline {
+  fill: none;
+  stroke: var(--aqua);
+  stroke-width: 2;
+}
+.sg .assetHistory circle {
+  fill: #a7f2ff;
+}
+.sg .chartDates {
+  display: flex;
+  justify-content: space-between;
+  color: var(--light);
+  font-size: 0.9rem;
+}
+.sg .amounts strong {
+  display: block;
+  color: var(--aqua);
+  font-size: 1.3rem;
+}
+.sg .decisionSheet {
+  max-width: 58rem;
+  margin: auto;
+}
+.sg .decisionSheet textarea {
+  min-height: 9rem;
+  line-height: 1.65;
+}
+.sg .decisionSheet .radio {
+  padding: 0.8rem 1rem;
+  min-height: 3rem;
+}
+.sg .viewState {
+  display: inline-block;
+  color: #b8deff;
+}
+.sg .feedback p,
+.sg .feedback li {
+  max-width: 76ch;
+  line-height: 1.8;
+}
+.sg .trendChart {
+  width: 100%;
+}
+.sg .scoreTrend {
+  --trace: #74ddff;
+}
+.sg .scoreTrend[data-scenario="SIDE"] {
+  --trace: #a5e2bd;
+}
+.sg .scoreTrend[data-scenario="INV"] {
+  --trace: #bcb2ff;
+}
+.sg .scoreTrend[data-scenario="TRAVEL"] {
+  --trace: #ffcf84;
+}
+.sg .trendChart polyline {
+  stroke: var(--trace);
+}
+.sg .trendChart circle {
+  fill: var(--trace);
+}
+@media (min-width: 761px) and (min-height: 600px) {
+  .sg:has(.desk) {
+    display: flex;
+    flex-direction: column;
+  }
+  .sg:has(.desk) > .mast,
+  .sg:has(.desk) > .stage {
+    width: 100%;
+    margin: 0 auto;
+  }
+  .sg:has(.desk) > .stage {
+    flex: 1;
+    min-height: 0;
+    margin-top: 0.75rem;
+  }
+  .sg .desk {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .sg .deskHead {
+    max-height: 25vh;
+    overflow: auto;
+    flex: none;
+  }
+  .sg .desk > .tools {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .sg .toolBody {
+    overflow: auto;
+    scrollbar-gutter: stable;
+  }
+  .sg .desk > footer {
+    flex: none;
+    margin: 0;
+  }
+}
+@media (max-width: 760px) {
+  .sg .directory,
+  .sg .messageBody,
+  .sg .comparisonGroup article,
+  .sg .comparisonText {
+    max-height: none;
+    overflow: visible;
+  }
+  .sg .tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sg .tools > nav {
+    flex-wrap: wrap;
+  }
+  .sg .desk,
+  .sg .toolBody {
+    padding: 12px;
+  }
+  .sg .materialFacts {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sg .comparisonText {
+  white-space: pre-line;
+}
+.sg .chatTimeline {
+  list-style: none;
+  padding: 0;
+}
+.sg .chatTimeline li {
+  display: flex;
+  gap: 0.55rem;
+  align-items: start;
+  margin: 0.9rem 0;
+}
+.sg .chatTimeline .avatar {
+  flex: none;
+  margin: 0.15rem 0;
+}
+.sg .chatTimeline .messageBubble {
+  margin: 0.25rem 0;
+  padding: 0.65rem 0.9rem;
+}
+.sg .chatTimeline li[aria-current] .messageBubble {
+  border-left: 3px solid var(--aqua);
+}
+
+.sg .scenarioCard[aria-current="true"] {
+  border-color: var(--aqua);
+}
+.sg .viewState {
+  border: 1px solid var(--edge);
+  padding: 0.05rem 0.45rem;
+  border-radius: 0.4rem;
+}
+.sg .viewState[data-viewed="false"] {
+  color: #f3d29c;
+}

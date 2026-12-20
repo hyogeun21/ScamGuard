@@ -1,0 +1,67 @@
+.sg-decision-panel {
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0; gap: 18px; padding: 26px 30px 20px;
+  background: #101a3d; border: 2px solid var(--line); border-radius: 24px;
+}
+.sg-decision-panel header, .sg-decision-panel footer, .sg-decision-row, .sg-decision-controls {
+  display: flex; align-items: center; gap: 18px;
+}
+.sg-decision-panel header p { color: var(--muted); }
+.sg-decision-columns { display: grid; grid-template-columns: 0.94fr 1.06fr; gap: 24px; min-height: 0; }
+.sg-decision-columns > section {
+  min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  border: 1.5px solid var(--line); border-radius: 18px; padding: 25px 30px; background: var(--panel);
+}
+.sg-decision-row { justify-content: space-between; }
+.sg-decision-record h4, .sg-decision-record > .sg-decision-row:not(:first-child) { margin-top: 20px; }
+.sg-decision-record .sg-decision-row h4 { margin: 0; }
+.sg-decision-record > p, .sg-decision-record article p { margin-top: 6px; }
+.sg-decision-progress { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.sg-decision-progress span {
+  padding: 5px 12px; background: var(--inset); border: 1px solid var(--line);
+  border-radius: 20px; font-size: 18px; color: var(--muted);
+}
+.sg-decision-progress [data-done="true"] { color: #8df0ce; border-color: #368c76; }
+.sg-decision-record article, .sg-decision-note, .sg-decision-selection {
+  padding: 14px 18px; margin-top: 10px; background: var(--inset); border: 1px solid var(--line); border-radius: 12px;
+}
+.sg-decision-record article small, .sg-decision-record article strong { display: block; }
+.sg-decision-record article small, .sg-decision-length { color: var(--cyan); }
+.sg-decision-note, .sg-decision-record article p { white-space: pre-wrap; user-select: text; }
+.sg-decision-form fieldset {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  min-width: 0; border: 0; padding: 0; margin: 0 0 20px;
+}
+.sg-decision-form legend, .sg-decision-form label[for] { font-size: 24px; font-weight: 700; }
+.sg-decision-form legend { margin-bottom: 10px; }
+.sg-decision-choice {
+  display: flex; gap: 12px; align-items: center; padding: 13px 16px;
+  border: 2px solid var(--line); border-radius: 12px; background: var(--tile); cursor: pointer;
+}
+.sg-decision-choice input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: #26c7e6; }
+.sg-decision-choice:has(:checked) { background: #15437b; border-color: var(--cyan); }
+.sg-decision-choice:focus-within, .sg-decision-form textarea:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.sg-decision-form textarea {
+  width: 100%; min-height: 135px; margin-top: 9px; padding: 15px 18px; resize: vertical; user-select: text;
+  font: inherit; color: white; border: 1.5px solid var(--line); border-radius: 12px; background: var(--inset);
+}
+.sg-decision-form textarea::placeholder { color: #9eadd1; }
+.sg-decision-panel footer { justify-content: flex-end; }
+.sg-decision-panel footer span { margin-right: auto; }
+.sg-decision-warning, .sg-decision-panel [role="alert"] { color: #ffd17f; }
+.sg-decision-layer { position: absolute; inset: 0; display: grid; place-items: center; background: #04081cb8; }
+.sg-decision-dialog {
+  display: grid; justify-items: center; gap: 15px; width: 780px; max-height: 90%; overflow: auto;
+  padding: 38px 46px; text-align: center; border: 2px solid #4469af; border-radius: 22px; background: #111b41;
+}
+.sg-decision-dialog::before {
+  content: ""; display: block; width: 72px; height: 72px;
+  background: #132a50 url('/assets/door.png') center / auto 75% no-repeat;
+  border: 2px solid #397ba3; border-radius: 50%;
+}
+.sg-decision-dialog .sg-invest-badge { justify-self: center; }
+.sg-decision-selection { width: 100%; color: var(--cyan); font-weight: 700; }
+.sg-decision-controls { justify-content: center; }
+.sg-decision-controls:not(:empty) { margin-top: 10px; }
+.sg-decision-controls button { min-width: 215px; }
+.sg-decision-score { font-size: 52px; color: var(--cyan); }

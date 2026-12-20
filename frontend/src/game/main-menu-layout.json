@@ -1,0 +1,69 @@
+{
+  "screen": {
+    "width": 1920,
+    "height": 1080
+  },
+  "origin": "top-left; x,y are screen coordinates",
+  "background": {
+    "file": "main-bg.png",
+    "width": 1920,
+    "height": 1080,
+    "x": 0,
+    "y": 0
+  },
+  "buttons": {
+    "main-start.png": {
+      "label": "게임 시작",
+      "width": 420,
+      "height": 100,
+      "x": 750,
+      "y": 720,
+      "centerX": 960,
+      "centerY": 770
+    },
+    "main-exit.png": {
+      "label": "게임 종료",
+      "width": 420,
+      "height": 100,
+      "x": 1300,
+      "y": 720,
+      "centerX": 1510,
+      "centerY": 770
+    },
+    "main-help.png": {
+      "label": "게임 방법",
+      "width": 420,
+      "height": 100,
+      "x": 200,
+      "y": 720,
+      "centerX": 410,
+      "centerY": 770
+    }
+  },
+  "featureCards": [
+    {
+      "x": 150,
+      "y": 866,
+      "width": 480,
+      "height": 128,
+      "title": "1. 직접 조사",
+      "description": "오브젝트와 상호작용해 필요한 단서를 찾아요."
+    },
+    {
+      "x": 720,
+      "y": 866,
+      "width": 480,
+      "height": 128,
+      "title": "2. 스스로 판단",
+      "description": "정상·사기 여부와 대응 행동을 결정해요."
+    },
+    {
+      "x": 1290,
+      "y": 866,
+      "width": 480,
+      "height": 128,
+      "title": "3. AI 맞춤 피드백",
+      "description": "확인 순서와 판단 근거를 바탕으로 학습해요."
+    }
+  ]
+}

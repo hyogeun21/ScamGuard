@@ -1,0 +1,65 @@
+{
+  "screen": {
+    "width": 1920,
+    "height": 1080
+  },
+  "origin": "top-left; x,y are screen coordinates",
+  "background": {
+    "file": "scenario-bg.png",
+    "x": 0,
+    "y": 0,
+    "width": 1920,
+    "height": 1080
+  },
+  "assets": {
+    "scenario-1.png": {
+      "x": 124,
+      "y": 392,
+      "width": 784,
+      "height": 286,
+      "centerX": 516.0,
+      "centerY": 535.0
+    },
+    "scenario-2.png": {
+      "x": 988,
+      "y": 392,
+      "width": 800,
+      "height": 286,
+      "centerX": 1388.0,
+      "centerY": 535.0
+    },
+    "scenario-3.png": {
+      "x": 124,
+      "y": 703,
+      "width": 784,
+      "height": 286,
+      "centerX": 516.0,
+      "centerY": 846.0
+    },
+    "scenario-4.png": {
+      "x": 988,
+      "y": 703,
+      "width": 800,
+      "height": 286,
+      "centerX": 1388.0,
+      "centerY": 846.0
+    },
+    "scenario-main.png": {
+      "x": 86,
+      "y": 151,
+      "width": 160,
+      "height": 42,
+      "centerX": 166.0,
+      "centerY": 172.0,
+      "action": "main-menu"
+    },
+    "scenario-start.png": {
+      "x": 1445,
+      "y": 1010,
+      "width": 378,
+      "height": 58,
+      "centerX": 1634.0,
+      "centerY": 1039.0
+    }
+  }
+}

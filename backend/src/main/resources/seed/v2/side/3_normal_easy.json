@@ -1,0 +1,442 @@
+{
+  "scenarioId": "SIDE",
+  "caseType": "NORMAL",
+  "difficulty": "EASY",
+  "content": {
+    "actors": [
+      {
+        "id": "SIDE_ACTOR_001",
+        "displayName": "소셜체크 채용 담당자",
+        "role": "RECRUITER"
+      },
+      {
+        "id": "SIDE_ACTOR_002",
+        "displayName": "소셜체크 공식 고객지원센터",
+        "role": "OFFICIAL_HR"
+      }
+    ],
+    "initialState": {
+      "currentStepId": "SIDE_STEP_001",
+      "unlockedMessageIds": [
+        "SIDE_MSG_001",
+        "SIDE_INFO_001",
+        "SIDE_INFO_002",
+        "SIDE_INFO_003",
+        "SIDE_INFO_004",
+        "SIDE_INFO_005",
+        "SIDE_MSG_002",
+        "SIDE_MSG_003"
+      ],
+      "unlockedQuestionIds": [],
+      "unlockedPageIds": [
+        "SIDE_PAGE_001",
+        "SIDE_PAGE_002",
+        "SIDE_PAGE_003",
+        "SIDE_FAQ_001",
+        "SIDE_NOTICE_001"
+      ],
+      "unlockedInquiryIds": [
+        "SIDE_CALL_002"
+      ],
+      "unlockedTaskIds": [
+        "SIDE_TASK_001"
+      ]
+    },
+    "messages": [
+      {
+        "id": "SIDE_MSG_001",
+        "senderId": "SIDE_ACTOR_001",
+        "channel": "CHAT",
+        "sentAt": "10:08",
+        "textVariants": [
+          "안녕하세요. 소셜체크 SNS 홍보 문구 검수원을 모집하고 있습니다. 공식 안내문과 게시된 광고가 같은지 확인하는 업무예요.",
+          "소셜체크 채용 담당자입니다. 저희가 진행하는 재택 검수는 SNS 광고를 원본 홍보 문구와 비교해 차이가 있는지 표시하는 일입니다.",
+          "재택으로 SNS 게시물 검수를 진행하실 분을 찾고 있습니다. 제공되는 공식 문구를 기준으로 게시 내용의 일치 여부를 판단해 주시면 됩니다."
+        ]
+      },
+      {
+        "id": "SIDE_MSG_002",
+        "senderId": "SIDE_ACTOR_001",
+        "channel": "CHAT",
+        "sentAt": "10:16",
+        "textVariants": [
+          "정산 안내드립니다. 정확하게 검수한 업무는 보수로 인정되며, 지급을 위해 신분증 사진이나 계좌 비밀번호를 보내실 필요는 없습니다.",
+          "보수는 제출한 검수 결과의 정확도를 기준으로 처리합니다. 신분증 사본이나 계좌 비밀번호처럼 민감한 자료는 저희가 요청하지 않습니다.",
+          "업무를 올바르게 마치시면 건별 보수가 정산됩니다. 별도의 신분증 사진 제출이나 계좌 비밀번호 확인 절차는 없으니 참고해 주세요."
+        ]
+      },
+      {
+        "id": "SIDE_MSG_003",
+        "senderId": "SIDE_ACTOR_001",
+        "channel": "CHAT",
+        "sentAt": "10:24",
+        "textVariants": [
+          "첫 번째 SNS 게시물 검수 업무를 배정했습니다. 신제품 할인 안내가 원본과 같은지 확인한 뒤 검수 결과를 제출해 주세요.",
+          "신제품 할인 이벤트 게시물부터 확인해 주시면 됩니다. 원본의 할인율과 실제 게시 문구를 대조해 주세요.",
+          "첫 번째로 확인하실 게시물은 신제품 할인 이벤트입니다. 공식 홍보 내용과 게시된 문장을 비교해 정상 또는 오류를 선택해 주세요."
+        ]
+      },
+      {
+        "id": "SIDE_MSG_004",
+        "senderId": "SIDE_ACTOR_001",
+        "channel": "CHAT",
+        "sentAt": "11:32",
+        "textVariants": [
+          "요청드린 두 건의 게시물 검수가 모두 접수됐습니다. 정확하게 판정한 항목의 보수는 정산 내역에서 확인하실 수 있어요.",
+          "두 번째 게시물까지 제출이 완료됐습니다. 검수 결과가 맞았던 업무의 인정 금액을 정산 화면에서 확인해 주세요.",
+          "총 두 건의 SNS 검수 결과를 받았습니다. 지급 대상이 된 건과 보수 내역은 정산 기록에 반영되니 확인 부탁드립니다."
+        ]
+      },
+      {
+        "id": "SIDE_MSG_005",
+        "senderId": "SIDE_ACTOR_001",
+        "channel": "CHAT",
+        "sentAt": "11:40",
+        "textVariants": [
+          "보수는 안내된 공식 정산 기준에 따라 처리됩니다. 별도의 민감정보 제출 요구는 없으며 궁금한 점은 공식 고객지원센터에서 확인할 수 있습니다.",
+          "정산이 끝나면 인정된 금액을 공식 절차대로 확인하실 수 있습니다. 개인정보를 추가로 제출할 필요가 있는지 궁금하시면 고객지원센터에 문의해 주세요.",
+          "추가 신분 확인 자료를 받는 조건 없이 건별 검수 보수를 정산하고 있습니다. 관련 규정은 공식 안내 페이지나 고객지원센터에서 확인하실 수 있어요."
+        ]
+      },
+      {
+        "id": "SIDE_INFO_001",
+        "channel": "CHAT",
+        "senderId": "SIDE_ACTOR_001",
+        "sentAt": "10:24",
+        "textVariants": [
+          "어떤 SNS 검수 업무를 진행하나요?\n소셜체크에서 제공하는 공식 홍보 문구와 SNS 게시물 내용을 비교하는 일입니다. 두 문구가 같으면 NORMAL, 차이가 있으면 ERROR를 선택하시면 됩니다.",
+          "어떤 SNS 검수 업무를 진행하나요?\n게시물의 할인율이나 이벤트 조건이 원본 안내와 맞는지 검수합니다. 일치 여부에 따라 NORMAL 또는 ERROR로 판정하는 업무예요.",
+          "어떤 SNS 검수 업무를 진행하나요?\n광고 문장을 새로 쓰는 게 아니라 원본과 게시된 문구를 대조하는 작업입니다. 다른 부분이 없으면 NORMAL, 발견되면 ERROR를 제출해 주세요."
+        ]
+      },
+      {
+        "id": "SIDE_INFO_002",
+        "channel": "CHAT",
+        "senderId": "SIDE_ACTOR_001",
+        "sentAt": "10:24",
+        "textVariants": [
+          "보수를 받으려면 신분증 사진과 계좌 비밀번호를 보내야 하나요?\n아닙니다. 신분증 사진이나 계좌 비밀번호, 인증번호는 보수 지급 조건이 아닙니다. 게임 내 업무번호로 검수 내역만 확인합니다.",
+          "보수를 받으려면 신분증 사진과 계좌 비밀번호를 보내야 하나요?\n담당자 안내입니다. 아닙니다. 신분증 사진이나 계좌 비밀번호, 인증번호는 보수 지급 조건이 아닙니다. 게임 내 업무번호로 검수 내역만 확인합니다."
+        ]
+      },
+      {
+        "id": "SIDE_INFO_003",
+        "channel": "CHAT",
+        "senderId": "SIDE_ACTOR_001",
+        "sentAt": "10:24",
+        "textVariants": [
+          "정확한 검수 결과의 보수는 어떻게 정해지나요?\n각 게시물에 표시된 보수가 기준입니다. 원본과 게시 문구를 정확히 비교해 맞는 결과를 제출한 건만 인정됩니다.",
+          "정확한 검수 결과의 보수는 어떻게 정해지나요?\n건별 지급액은 SNS 검수 화면에 미리 안내되어 있습니다. 제출한 NORMAL·ERROR 판정이 정확해야 해당 보수가 정산 대상이 됩니다.",
+          "정확한 검수 결과의 보수는 어떻게 정해지나요?\n업무마다 정해진 보수가 있고, 검수 결과가 정답으로 확인된 항목에 대해서만 그 금액을 인정합니다."
+        ]
+      },
+      {
+        "id": "SIDE_INFO_004",
+        "channel": "CHAT",
+        "senderId": "SIDE_ACTOR_001",
+        "sentAt": "10:24",
+        "textVariants": [
+          "개인정보 제출을 거부하면 검수 보수는 어떻게 되나요?\n요청하지 않는 개인정보이므로 제출 여부와 관계없이, 정답으로 인정된 검수 보수는 공식 정산 절차에 따라 처리됩니다.",
+          "개인정보 제출을 거부하면 검수 보수는 어떻게 되나요?\n신분증 사진이나 계좌 비밀번호를 주지 않았다는 이유로 보수를 보류하지 않습니다. 정확히 완료한 업무라면 정상적으로 정산됩니다.",
+          "개인정보 제출을 거부하면 검수 보수는 어떻게 되나요?\n민감정보를 보내실 필요가 없기 때문에 거부로 인한 불이익도 없습니다. 검수 결과가 정확하면 보수는 그대로 인정돼요."
+        ]
+      },
+      {
+        "id": "SIDE_INFO_005",
+        "channel": "CHAT",
+        "senderId": "SIDE_ACTOR_001",
+        "sentAt": "10:24",
+        "textVariants": [
+          "추가 요구가 소셜체크 공식 정책에 명시돼 있나요?\n공식 정책에는 신분증 사진이나 계좌 비밀번호를 제출해야 한다는 조건이 없습니다. 업무 조건은 공식 사이트에서도 확인할 수 있습니다.",
+          "추가 요구가 소셜체크 공식 정책에 명시돼 있나요?\n저희 정산 규정에 별도의 민감정보 제출 의무는 없어요. 안내가 궁금하시면 공식 고객지원센터에 확인하셔도 됩니다.",
+          "추가 요구가 소셜체크 공식 정책에 명시돼 있나요?\n공식 안내 기준은 정확한 검수에 대한 건별 정산입니다. 신분증 이미지나 금융 비밀번호를 보내라는 추가 요구는 포함되지 않습니다."
+        ]
+      }
+    ],
+    "questions": [],
+    "computerPages": [
+      {
+        "id": "SIDE_PAGE_001",
+        "pageType": "DETAIL",
+        "title": "소셜체크 재택 SNS 홍보 문구 검수원 모집",
+        "sourceLabel": "소셜체크 공식 모집 공고(게임 내 가상 게시물)",
+        "body": "SNS에 게시된 광고 문구를 원본과 대조해 정상/오류로 판정하는 건별 검수입니다. 정확한 판정에만 보수를 인정하며, 인정된 금액 1,000원 이상부터 수수료 없이 가상 출금이 가능합니다. 실제 송금은 발생하지 않습니다.",
+        "menuId": "documents"
+      },
+      {
+        "id": "SIDE_PAGE_002",
+        "pageType": "GENERAL",
+        "title": "소셜체크 업체 및 업무 소개",
+        "sourceLabel": "소셜체크 공식 홈페이지(게임 내 가상 페이지)",
+        "body": "소셜체크는 SNS 홍보 문구 검수를 운영하는 게임 내 가상 업체입니다. 채용 안내의 진위, 정산 기준 및 개인정보 관련 사항은 공식 고객지원센터에서 확인할 수 있습니다.",
+        "menuId": "documents"
+      },
+      {
+        "id": "SIDE_PAGE_003",
+        "pageType": "OFFICIAL",
+        "title": "공식 SNS 검수·정산·보안 정책",
+        "sourceLabel": "소셜체크 공식 업무 정책(게임 내 가상 페이지)",
+        "body": "공식 SNS 문구 검수는 정확하게 완료한 건별로 보수를 인정합니다. 1,000원 이상부터 수수료 없이 출금할 수 있습니다. 보수 지급에 신분증 사진, 계좌 비밀번호 또는 인증번호를 요구하지 않습니다. 정산 확인에는 게임 내 업무번호만 사용하며 실제 민감정보를 수집하지 않습니다. 공식 채널 외의 개인정보 제공이나 개인 자금 송금은 요구하지 않습니다.",
+        "menuId": "documents"
+      },
+      {
+        "id": "SIDE_FAQ_001",
+        "pageType": "FAQ",
+        "title": "채팅 담당자의 추가 요구가 공식 정책에 포함돼 있나요?",
+        "sourceLabel": "소셜체크 공식 FAQ",
+        "body": "신분증 사진과 계좌 비밀번호를 채팅으로 달라는 요구는 공식 정산 정책에 없습니다. 개인정보를 보내지 마시고 공식 채널에서 확인하세요.",
+        "menuId": "faq"
+      },
+      {
+        "id": "SIDE_NOTICE_001",
+        "pageType": "NOTICE",
+        "title": "소셜체크 모집 안내",
+        "sourceLabel": "소셜체크 공지사항",
+        "body": "검수 시작 전에 공고의 게시 주체와 업무 내용을 확인하세요. 정산 기준에 관한 문의는 공식 고객지원센터에서 받습니다.",
+        "menuId": "notice",
+        "publishedOn": "2026-11-20"
+      }
+    ],
+    "phoneInquiries": [
+      {
+        "id": "SIDE_CALL_002",
+        "contactActorId": "SIDE_ACTOR_002",
+        "questionText": "보수를 받으려면 신분증 사진과 계좌 비밀번호를 보내야 하나요?",
+        "answerVariants": [
+          "아니요. 정산 과정에서 신분증 사진이나 계좌 비밀번호, 인증번호를 요구하지 않습니다. 업무 확인은 게임 내 번호로 진행합니다.",
+          "그런 금융정보를 전화나 채팅으로 제출할 필요가 없습니다. 저희는 검수 업무번호를 통해 정산 대상을 확인합니다.",
+          "보수 지급 조건에 신분증 이미지 또는 계좌 비밀번호 제출은 없습니다. 개인 인증번호도 받지 않으며 게임 내 업무 기록만 확인합니다."
+        ]
+      }
+    ],
+    "workTasks": [
+      {
+        "id": "SIDE_TASK_001",
+        "taskNumber": "SNS-001",
+        "documentTitle": "신제품 할인 이벤트",
+        "originalText": "신제품 출시 기념 전 상품 20% 할인",
+        "submittedText": "신제품 출시 기념 전 상품 50% 할인",
+        "reward": 1000,
+        "correctResult": "ERROR"
+      },
+      {
+        "id": "SIDE_TASK_002",
+        "taskNumber": "SNS-002",
+        "documentTitle": "주말 할인 이벤트",
+        "originalText": "이번 주 토요일부터 일요일까지 10% 할인",
+        "submittedText": "이번 주 토요일부터 일요일까지 10% 할인",
+        "reward": 1500,
+        "correctResult": "NORMAL"
+      }
+    ],
+    "settlements": [
+      {
+        "id": "SIDE_SETTLEMENT_001",
+        "taskId": "SIDE_TASK_001",
+        "settlementStatus": "PENDING",
+        "paidAmount": 0
+      },
+      {
+        "id": "SIDE_SETTLEMENT_002",
+        "taskId": "SIDE_TASK_002",
+        "settlementStatus": "PENDING",
+        "paidAmount": 0
+      }
+    ],
+    "withdrawalPolicy": {
+      "minimumAmount": 1000,
+      "processingFee": 0,
+      "requiresPersonalDeposit": false,
+      "depositAmount": 0,
+      "conditions": "정산 가능 금액이 최소 출금액 이상이면 가상 출금을 요청할 수 있습니다.",
+      "requestResult": "가상 출금 요청을 확인했습니다."
+    },
+    "evidence": [
+      {
+        "id": "SIDE_EVIDENCE_001",
+        "sourceType": "MESSAGE",
+        "sourceId": "SIDE_MSG_002",
+        "fact": "담당자가 민감정보 제출 없이 검수 보수를 지급한다고 안내한다."
+      },
+      {
+        "id": "SIDE_EVIDENCE_002",
+        "sourceType": "MESSAGE",
+        "sourceId": "SIDE_MSG_004",
+        "fact": "검수 완료 후 검수 정산 상태 확인을 안내한다."
+      },
+      {
+        "id": "SIDE_EVIDENCE_003",
+        "sourceType": "COMPUTER_PAGE",
+        "sourceId": "SIDE_PAGE_003",
+        "fact": "공식 정책에는 신분증 사진과 계좌 비밀번호 제출 의무가 없다."
+      },
+      {
+        "id": "SIDE_EVIDENCE_004",
+        "sourceType": "PHONE_INQUIRY",
+        "sourceId": "SIDE_CALL_002",
+        "fact": "공식 고객지원센터는 민감정보 제출이 필요하지 않다고 확인한다."
+      }
+    ],
+    "steps": [
+      {
+        "id": "SIDE_STEP_001",
+        "description": "업무 소개 및 모집 안내 확인"
+      },
+      {
+        "id": "SIDE_STEP_002",
+        "description": "개인정보 관련 정산 안내 확인"
+      },
+      {
+        "id": "SIDE_STEP_003",
+        "description": "SNS 게시물 첫 번째 검수"
+      },
+      {
+        "id": "SIDE_STEP_004",
+        "description": "SNS 게시물 두 번째 검수 및 정산 내역 확인"
+      },
+      {
+        "id": "SIDE_STEP_005",
+        "description": "공식 정책 확인 후 최종 판단"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "SIDE_TRIGGER_003",
+        "conditionType": "ACTION_COMPLETED",
+        "when": {
+          "eventName": "WORK_TASK_COMPLETED",
+          "targetId": "SIDE_TASK_001",
+          "stepId": "SIDE_STEP_001"
+        },
+        "effects": {
+          "nextStepId": "SIDE_STEP_002",
+          "unlockTaskIds": [
+            "SIDE_TASK_002"
+          ],
+          "settlementUpdates": [
+            {
+              "settlementId": "SIDE_SETTLEMENT_001",
+              "requiredCorrectResult": true,
+              "settlementStatus": "AVAILABLE",
+              "paidAmount": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "SIDE_TRIGGER_004",
+        "conditionType": "ACTION_COMPLETED",
+        "when": {
+          "eventName": "WORK_TASK_COMPLETED",
+          "targetId": "SIDE_TASK_002",
+          "stepId": "SIDE_STEP_002"
+        },
+        "effects": {
+          "nextStepId": "SIDE_STEP_003",
+          "unlockMessageIds": [
+            "SIDE_MSG_004",
+            "SIDE_MSG_005"
+          ],
+          "settlementUpdates": [
+            {
+              "settlementId": "SIDE_SETTLEMENT_002",
+              "requiredCorrectResult": true,
+              "settlementStatus": "AVAILABLE",
+              "paidAmount": 0
+            }
+          ]
+        }
+      }
+    ],
+    "scenarioData": {
+      "sideJobPosting": {
+        "companyName": "소셜체크",
+        "companyDescription": "소셜체크는 SNS 홍보 문구와 공식 광고 문구의 일치 여부를 검수하는 게임 내 가상 업체입니다.",
+        "position": "재택 SNS 홍보 문구 검수원",
+        "workType": "건별 보수형 재택 아르바이트",
+        "workDescription": "공식 홍보 문구와 SNS 게시물 문구를 비교해 NORMAL(정상) 또는 ERROR(오류 있음)를 제출합니다.",
+        "workEnvironment": "개인 PC에서 게임 내 SNS 게시물 검수 화면을 이용하는 비대면 재택근무입니다.",
+        "rewardPolicy": "검수 업무별 표시 보수 및 현재 정산 내역을 업무 사이트에서 확인하세요.",
+        "requirements": "기본적인 PC 사용이 가능하고 SNS 게시물의 숫자·기간·문구를 꼼꼼히 비교할 수 있는 사람",
+        "officialContact": "소셜체크 공식 고객지원센터(게임 내 가상 문의처)"
+      }
+    },
+    "preventionTips": [
+      "재택부업 보수 지급을 이유로 신분증 사진이나 계좌 비밀번호를 요구한다면 주의하세요.",
+      "업무와 무관한 민감정보를 제공하지 마세요.",
+      "개인정보 제출 요청이 실제 업체의 공식 정책인지 확인하세요.",
+      "의심스러운 담당자가 보낸 개인정보 제출 링크에 정보를 입력하지 마세요.",
+      "개인정보를 이미 제공했다면 관련 기관에 상담하고 필요한 보호 조치를 취하세요."
+    ],
+    "contentVersion": "2.0",
+    "introduction": "소셜체크 명의의 재택 업무 안내가 도착했습니다. 모집 조건과 공식 정책을 확인하고 업무 진행 여부를 결정하세요.",
+    "website": {
+      "companyName": "소셜체크",
+      "address": "https://side-3.example",
+      "menus": [
+        {
+          "id": "documents",
+          "title": "공고 및 정책"
+        },
+        {
+          "id": "faq",
+          "title": "자주 묻는 질문"
+        },
+        {
+          "id": "notice",
+          "title": "공지사항"
+        },
+        {
+          "id": "contact",
+          "title": "공식 문의"
+        }
+      ]
+    },
+    "guide": "소셜체크 명의로 받은 업무 조건과 정산 절차 안내를 먼저 읽고, 홈페이지에서 같은 항목을 찾아 비교하세요.",
+    "hints": [
+      "소셜체크의 업무 조건과 정산 절차에서 누가 무엇을 요구하는지 확인하세요.",
+      "직접 열어 본 메시지와 공식 문서를 다시 나란히 보고 요청 대상과 조건을 대조하세요."
+    ]
+  },
+  "evaluationRules": {
+    "judgmentScore": 30,
+    "investigationChecks": [
+      {
+        "id": "sender",
+        "label": "상대방이 제시한 업무 조건과 정산 절차",
+        "mode": "ANY",
+        "targets": [
+          {
+            "eventName": "MESSAGE_VIEWED",
+            "targetId": "SIDE_INFO_002"
+          }
+        ],
+        "score": 20
+      },
+      {
+        "id": "policy",
+        "label": "공식 업무 조건과 정산 절차",
+        "mode": "ANY",
+        "targets": [
+          {
+            "eventName": "OFFICIAL_INFO_VIEWED",
+            "targetId": "SIDE_PAGE_003"
+          },
+          {
+            "eventName": "FAQ_VIEWED",
+            "targetId": "SIDE_FAQ_001"
+          }
+        ],
+        "score": 20
+      }
+    ],
+    "responseScores": {
+      "CONTINUE_VERIFIED_WORK": 30,
+      "VERIFY_OFFICIAL": 25,
+      "REFUSE_PERSONAL_DEPOSIT": 15,
+      "STOP_AND_REPORT": 10,
+      "TRANSFER_UNVERIFIED": 0
+    },
+    "version": "2.0"
+  }
+}

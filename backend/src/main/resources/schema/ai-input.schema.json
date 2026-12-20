@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenarioId",
+    "caseType",
+    "difficulty",
+    "contentVersion",
+    "contentRevision",
+    "evaluationVersion",
+    "judgment",
+    "responseAction",
+    "reason",
+    "decisionCorrect",
+    "outcome",
+    "score",
+    "judgmentScore",
+    "investigationScore",
+    "responseScore",
+    "completedChecks",
+    "missedChecks",
+    "riskActions",
+    "performedActions",
+    "verifiedFacts",
+    "additionalFacts",
+    "preventionTips"
+  ],
+  "properties": {
+    "scenarioId": {
+      "enum": [
+        "JOB",
+        "SIDE",
+        "INV",
+        "TRAVEL"
+      ]
+    },
+    "caseType": {
+      "enum": [
+        "NORMAL",
+        "SCAM"
+      ]
+    },
+    "difficulty": {
+      "enum": [
+        "EASY",
+        "MEDIUM",
+        "HARD"
+      ]
+    },
+    "contentVersion": {
+      "type": "string"
+    },
+    "contentRevision": {
+      "type": "string"
+    },
+    "evaluationVersion": {
+      "type": "string"
+    },
+    "judgment": {
+      "enum": [
+        "NORMAL",
+        "SCAM"
+      ]
+    },
+    "responseLabel": {
+      "type": ["string", "null"],
+      "description": "선택한 대응의 한국어 표시명"
+    },
+    "responseAction": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string",
+      "description": "서버가 추출한 교육 주제만 포함"
+    },
+    "decisionCorrect": {
+      "type": "boolean"
+    },
+    "outcome": {
+      "type": "string"
+    },
+    "score": {
+      "type": "integer"
+    },
+    "judgmentScore": {
+      "type": "integer"
+    },
+    "investigationScore": {
+      "type": "integer"
+    },
+    "responseScore": {
+      "type": "integer"
+    },
+    "completedChecks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "mode",
+          "score",
+          "matched"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "ANY",
+              "ALL"
+            ]
+          },
+          "score": {
+            "type": "integer"
+          },
+          "matched": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "eventName",
+                "targetId"
+              ],
+              "properties": {
+                "eventName": {
+                  "type": "string"
+                },
+                "targetId": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "missedChecks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "mode",
+          "score",
+          "matched"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "ANY",
+              "ALL"
+            ]
+          },
+          "score": {
+            "type": "integer"
+          },
+          "matched": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "eventName",
+                "targetId"
+              ],
+              "properties": {
+                "eventName": {
+                  "type": "string"
+                },
+                "targetId": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "riskActions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "performedActions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order",
+          "eventName",
+          "targetId",
+          "description"
+        ],
+        "properties": {
+          "order": {
+            "type": "integer"
+          },
+          "eventName": {
+            "type": "string"
+          },
+          "targetId": {
+            "type": "string"
+          },
+          "displayTitle": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "현재 세션에서 실제 열람한 해당 사례 자료의 공개 제목"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "verifiedFacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidenceId",
+          "fact"
+        ],
+        "properties": {
+          "evidenceId": {
+            "type": "string"
+          },
+          "fact": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "additionalFacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidenceId",
+          "fact"
+        ],
+        "properties": {
+          "evidenceId": {
+            "type": "string"
+          },
+          "fact": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "preventionTips": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
